@@ -1,0 +1,18 @@
+Source: back2src
+Section: utils
+Priority: optional
+Maintainer: Lenik <back2src@bodz.net>
+Build-Depends: debhelper-compat (= 13), meson, ninja-build, python3, gettext, asciidoctor
+Standards-Version: 4.6.0
+Homepage: https://github.com/lenik/back2src
+Rules-Requires-Root: no
+
+Package: back2src
+Architecture: any
+Depends: 
+    python3, 
+    ${misc:Depends}
+Description: Meson-based CLI project template with example app
+ back2src is a template repository for small Python command-line utilities.
+ It currently ships the back2src example application and Debian packaging
+ metadata, and includes Python unittest integration.
