@@ -24,23 +24,12 @@ __version__ = "@VERSION@"
 DEFAULT_PIN_SIZE = 1024 ** 3  # 1G
 
 _SIZE_UNITS = {
-    "": 1,
-    "b": 1,
-    "k": 1024,
-    "kb": 1024,
-    "kib": 1024,
-    "m": 1024 ** 2,
-    "mb": 1024 ** 2,
-    "mib": 1024 ** 2,
-    "g": 1024 ** 3,
-    "gb": 1024 ** 3,
-    "gib": 1024 ** 3,
-    "t": 1024 ** 4,
-    "tb": 1024 ** 4,
-    "tib": 1024 ** 4,
-    "p": 1024 ** 5,
-    "pb": 1024 ** 5,
-    "pib": 1024 ** 5,
+    "": 1, "b": 1,
+    "k": 1024, "kb": 1024, "kib": 1024,
+    "m": 1024 ** 2, "mb": 1024 ** 2, "mib": 1024 ** 2,
+    "g": 1024 ** 3, "gb": 1024 ** 3, "gib": 1024 ** 3,
+    "t": 1024 ** 4, "tb": 1024 ** 4, "tib": 1024 ** 4,
+    "p": 1024 ** 5, "pb": 1024 ** 5, "pib": 1024 ** 5,
 }
 
 
@@ -523,27 +512,11 @@ def build_parser() -> argparse.ArgumentParser:
             "symlinks, and move+rename the original files into the directory."
         ),
     )
+    parser.add_argument("dirs", metavar="DIRS", nargs="+", help=_("Directories to process."))
+    parser.add_argument("-n", "--dry-run", action="store_true", help=_("Show what would be done without making any changes."))
+    parser.add_argument("-r", "--recursive", action="store_true", help=_("Also scan symlinks inside subdirectories of each target directory."))
     parser.add_argument(
-        "dirs",
-        metavar="DIRS",
-        nargs="+",
-        help=_("Directories to process."),
-    )
-    parser.add_argument(
-        "-n",
-        "--dry-run",
-        action="store_true",
-        help=_("Show what would be done without making any changes."),
-    )
-    parser.add_argument(
-        "-r",
-        "--recursive",
-        action="store_true",
-        help=_("Also scan symlinks inside subdirectories of each target directory."),
-    )
-    parser.add_argument(
-        "--rooted",
-        action="store_true",
+        "--rooted", action="store_true",
         help=_(
             "With -r, recursively process matching subdirectories while preserving "
             "their relative path from each DIR inside the source directory, and "
@@ -551,54 +524,25 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
-        "--hardlinks",
-        action="store_true",
+        "--hardlinks", action="store_true",
         help=_(
             "Allow multiple symlinks pointing to the same source file by creating "
             "hard links (when supported by the source filesystem)."
         ),
     )
     parser.add_argument(
-        "-s",
-        "--pin-size",
-        metavar="SIZE",
-        type=parse_size,
-        default=DEFAULT_PIN_SIZE,
+        "-s", "--pin-size", metavar="SIZE", type=parse_size, default=DEFAULT_PIN_SIZE,
         help=_(
             "Pin and skip a directory if it contains a regular file of size >= SIZE "
             "(default: 1G; 0 disables pinning)."
         ),
     )
-    parser.add_argument(
-        "--ignore-broken",
-        action="store_true",
-        help=_("Ignore broken symlinks instead of treating them as errors."),
-    )
-    parser.add_argument(
-        "-i",
-        "--interactive",
-        action="store_true",
-        help=_("Prompt before processing each directory."),
-    )
+    parser.add_argument("--ignore-broken", action="store_true", help=_("Ignore broken symlinks instead of treating them as errors."))
+    parser.add_argument("-i", "--interactive", action="store_true", help=_("Prompt before processing each directory."))
     verbosity = parser.add_mutually_exclusive_group()
-    verbosity.add_argument(
-        "-v",
-        "--verbose",
-        action="store_true",
-        help=_("Print detailed output, including skipped directories and file moves."),
-    )
-    verbosity.add_argument(
-        "-q",
-        "--quiet",
-        action="store_true",
-        help=_("Suppress non-error output."),
-    )
-    parser.add_argument(
-        "-V",
-        "--version",
-        action="store_true",
-        help=_("Output version information and exit."),
-    )
+    verbosity.add_argument("-v", "--verbose", action="store_true", help=_("Print detailed output, including skipped directories and file moves."))
+    verbosity.add_argument("-q", "--quiet", action="store_true", help=_("Suppress non-error output."))
+    parser.add_argument("-V", "--version", action="store_true", help=_("Output version information and exit."))
     return parser
 
 
