@@ -38,6 +38,11 @@ For each _DIR_:
 *-r, --recursive*::
   Also scan symbolic links inside subdirectories of each target directory.
 
+*--rooted*::
+  With *-r*, recursively process matching subdirectories while preserving their
+  relative path from each _DIR_ inside the source directory, and prune empty
+  parent directories.
+
 *--ignore-broken*::
   Ignore broken symbolic links instead of treating them as errors.
 

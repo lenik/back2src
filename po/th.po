@@ -2,12 +2,13 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:14+0800\n"
+"POT-Creation-Date: 2026-12-23 02:32+0800\n"
 "Language: th\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: src/back2src.py.in:57
+#, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "ลิขสิทธิ์ (C) {year} {author}\n"
 
@@ -31,38 +32,42 @@ msgstr "โครงการนี้ปฏิเสธสัญญาอนุ
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "ไม่มีการรับประกันใด ๆ ภายในขอบเขตที่กฎหมายอนุญาต\n"
 
-#: src/back2src.py.in:276
+#: src/back2src.py.in:432
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "ประมวลผลไดเรกทอรีที่มีซิมลิงก์แบบกลุ่ม: ย้ายแต่ละไดเรกทอรีไปยังไดเรกทอรีต้นทางร่วมของเป้าหมายลิงก์ ลบซิมลิงก์ และย้ายพร้อมเปลี่ยนชื่อไฟล์ต้นฉบับเข้ามาในไดเรกทอรี"
 
-#: src/back2src.py.in:285
+#: src/back2src.py.in:441
 msgid "Directories to process."
 msgstr "ไดเรกทอรีที่ต้องการประมวลผล"
 
-#: src/back2src.py.in:291
+#: src/back2src.py.in:447
 msgid "Show what would be done without making any changes."
 msgstr "แสดงสิ่งที่จะทำโดยไม่ทำการเปลี่ยนแปลงใด ๆ"
 
-#: src/back2src.py.in:297
+#: src/back2src.py.in:453
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "สแกนซิมลิงก์ภายในไดเรกทอรีย่อยของแต่ละไดเรกทอรีเป้าหมายด้วย"
 
-#: src/back2src.py.in:302
+#: src/back2src.py.in:459
+msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
+msgstr "ใช้ร่วมกับ -r เพื่อประมวลผลไดเรกทอรีย่อยที่ตรงเงื่อนไขแบบเรียกซ้ำ โดยคงพาธสัมพัทธ์จากแต่ละ DIR ไว้ในไดเรกทอรีต้นทาง และลบไดเรกทอรีแม่ที่ว่างเปล่า"
+
+#: src/back2src.py.in:467
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "ละเว้นซิมลิงก์ที่เสียแทนที่จะถือว่าเป็นข้อผิดพลาด"
 
-#: src/back2src.py.in:308
+#: src/back2src.py.in:473
 msgid "Prompt before processing each directory."
 msgstr "ถามยืนยันก่อนประมวลผลแต่ละไดเรกทอรี"
 
-#: src/back2src.py.in:315
+#: src/back2src.py.in:480
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "แสดงผลลัพธ์อย่างละเอียด รวมถึงไดเรกทอรีที่ข้ามและการย้ายไฟล์"
 
-#: src/back2src.py.in:321
+#: src/back2src.py.in:486
 msgid "Suppress non-error output."
 msgstr "ซ่อนผลลัพธ์ที่ไม่ใช่ข้อผิดพลาด"
 
-#: src/back2src.py.in:327
+#: src/back2src.py.in:492
 msgid "Output version information and exit."
 msgstr "แสดงข้อมูลเวอร์ชันและออก"

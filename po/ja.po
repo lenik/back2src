@@ -2,12 +2,13 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:14+0800\n"
+"POT-Creation-Date: 2026-12-23 02:32+0800\n"
 "Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: src/back2src.py.in:57
+#, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "著作権 (C) {year} {author}\n"
 
@@ -31,38 +32,42 @@ msgstr "本プロジェクトは無思考な MIT 式ライセンスおよび政�
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "法律で認められる範囲において、いかなる保証もありません。\n"
 
-#: src/back2src.py.in:276
+#: src/back2src.py.in:432
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "シンボリックリンクを含むディレクトリを一括処理します。各ディレクトリをリンク先の共通元ディレクトリへ移動し、シンボリックリンクを削除して、元のファイルをリンク名にリネームしてディレクトリ内へ移動します。"
 
-#: src/back2src.py.in:285
+#: src/back2src.py.in:441
 msgid "Directories to process."
 msgstr "処理対象のディレクトリ。"
 
-#: src/back2src.py.in:291
+#: src/back2src.py.in:447
 msgid "Show what would be done without making any changes."
 msgstr "変更を行わずに実行予定の内容を表示します。"
 
-#: src/back2src.py.in:297
+#: src/back2src.py.in:453
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "各対象ディレクトリのサブディレクトリ内のシンボリックリンクもスキャンします。"
 
-#: src/back2src.py.in:302
+#: src/back2src.py.in:459
+msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
+msgstr "-r と併用し、条件を満たすサブディレクトリを再帰的に処理して、各 DIR からの相対パスを元ディレクトリ内に保持し、空の親ディレクトリを削除します。"
+
+#: src/back2src.py.in:467
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "壊れたシンボリックリンクをエラーとせず無視します。"
 
-#: src/back2src.py.in:308
+#: src/back2src.py.in:473
 msgid "Prompt before processing each directory."
 msgstr "各ディレクトリを処理する前に確認を求めます。"
 
-#: src/back2src.py.in:315
+#: src/back2src.py.in:480
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "スキップされたディレクトリやファイルの移動を含む詳細な出力を表示します。"
 
-#: src/back2src.py.in:321
+#: src/back2src.py.in:486
 msgid "Suppress non-error output."
 msgstr "エラー以外の出力を抑制します。"
 
-#: src/back2src.py.in:327
+#: src/back2src.py.in:492
 msgid "Output version information and exit."
 msgstr "バージョン情報を表示して終了します。"

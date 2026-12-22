@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:14+0800\n"
+"POT-Creation-Date: 2026-12-23 02:32+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -41,38 +41,42 @@ msgstr "এই প্রকল্পটি বিবেকহীন MIT-শৈ�
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "আইন দ্বারা অনুমোদিত সীমা পর্যন্ত কোনো ওয়ারেন্টি নেই।\n"
 
-#: src/back2src.py.in:276
+#: src/back2src.py.in:432
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "সিমলিংকযুক্ত ডিরেক্টরিগুলো ব্যাচ-প্রসেস করুন: প্রতিটি ডিরেক্টরিকে তার সিমলিংক লক্ষ্যের সাধারণ সোর্স ডিরেক্টরিতে সরান, সিমলিংক মুছে ফেলুন এবং মূল ফাইলগুলোকে সিমলিংকের নামে নামকরণ করে ডিরেক্টরিতে সরান।"
 
-#: src/back2src.py.in:285
+#: src/back2src.py.in:441
 msgid "Directories to process."
 msgstr "প্রসেস করার জন্য ডিরেক্টরি।"
 
-#: src/back2src.py.in:291
+#: src/back2src.py.in:447
 msgid "Show what would be done without making any changes."
 msgstr "কোনো পরিবর্তন না করে কী করা হবে তা দেখান।"
 
-#: src/back2src.py.in:297
+#: src/back2src.py.in:453
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "প্রতিটি লক্ষ্য ডিরেক্টরির সাবডিরেক্টরির ভেতরের সিমলিংকও স্ক্যান করুন।"
 
-#: src/back2src.py.in:302
+#: src/back2src.py.in:459
+msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
+msgstr "-r এর সাথে, প্রতিটি DIR থেকে আপেক্ষিক পথ সোর্স ডিরেক্টরিতে বজায় রেখে মিল থাকা সাবডিরেক্টরিগুলো পুনরাবৃত্তভাবে প্রসেস করুন এবং খালি প্যারেন্ট ডিরেক্টরি মুছে ফেলুন।"
+
+#: src/back2src.py.in:467
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "ভাঙা সিমলিংককে ত্রুটি হিসেবে না ধরে উপেক্ষা করুন।"
 
-#: src/back2src.py.in:308
+#: src/back2src.py.in:473
 msgid "Prompt before processing each directory."
 msgstr "প্রতিটি ডিরেক্টরি প্রসেস করার আগে নিশ্চিতকরণ চান।"
 
-#: src/back2src.py.in:315
+#: src/back2src.py.in:480
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "এড়িয়ে যাওয়া ডিরেক্টরি ও ফাইল স্থানান্তরসহ বিস্তারিত আউটপুট দেখান।"
 
-#: src/back2src.py.in:321
+#: src/back2src.py.in:486
 msgid "Suppress non-error output."
 msgstr "ত্রুটি ছাড়া অন্যান্য আউটপুট বন্ধ রাখুন।"
 
-#: src/back2src.py.in:327
+#: src/back2src.py.in:492
 msgid "Output version information and exit."
 msgstr "সংস্করণ তথ্য দেখান এবং প্রস্থান করুন।"

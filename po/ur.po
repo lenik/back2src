@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:14+0800\n"
+"POT-Creation-Date: 2026-12-23 02:32+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -41,38 +41,42 @@ msgstr "یہ منصوبہ بے سوچے سمجھے MIT طرز کے لائسنس 
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "قانون کی اجازت کی حد تک کوئی وارنٹی نہیں ہے۔\n"
 
-#: src/back2src.py.in:276
+#: src/back2src.py.in:432
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "سم لنکس والی ڈائریکٹریز کو بیچ پروسیس کریں: ہر ڈائریکٹری کو اس کے سم لنک اہداف کی مشترکہ سورس ڈائریکٹری میں منتقل کریں، سم لنکس حذف کریں، اور اصل فائلوں کو سم لنک نام سے ڈائریکٹری میں منتقل کریں۔"
 
-#: src/back2src.py.in:285
+#: src/back2src.py.in:441
 msgid "Directories to process."
 msgstr "پروسیس کرنے کے لیے ڈائریکٹریز۔"
 
-#: src/back2src.py.in:291
+#: src/back2src.py.in:447
 msgid "Show what would be done without making any changes."
 msgstr "بغیر کسی تبدیلی کے دکھائیں کہ کیا کیا جائے گا۔"
 
-#: src/back2src.py.in:297
+#: src/back2src.py.in:453
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "ہر ہدف ڈائریکٹری کی ذیلی ڈائریکٹریز کے اندر موجود سم لنکس کو بھی اسکین کریں۔"
 
-#: src/back2src.py.in:302
+#: src/back2src.py.in:459
+msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
+msgstr "-r کے ساتھ، ہر DIR سے نسبتی راستہ سورس ڈائریکٹری میں برقرار رکھتے ہوئے مماثل ذیلی ڈائریکٹریز کو تکراری طور پر پروسیس کریں اور خالی پیرنٹ ڈائریکٹریز حذف کریں۔"
+
+#: src/back2src.py.in:467
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "ٹوٹے ہوئے سم لنکس کو خرابی سمجھنے کے بجائے نظر انداز کریں۔"
 
-#: src/back2src.py.in:308
+#: src/back2src.py.in:473
 msgid "Prompt before processing each directory."
 msgstr "ہر ڈائریکٹری کو پروسیس کرنے سے پہلے تصدیق پوچھیں۔"
 
-#: src/back2src.py.in:315
+#: src/back2src.py.in:480
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "چھوڑی گئی ڈائریکٹریز اور فائل کی منتقلی سمیت تفصیلی آؤٹ پٹ پرنٹ کریں۔"
 
-#: src/back2src.py.in:321
+#: src/back2src.py.in:486
 msgid "Suppress non-error output."
 msgstr "غیر خرابی آؤٹ پٹ کو چھپائیں۔"
 
-#: src/back2src.py.in:327
+#: src/back2src.py.in:492
 msgid "Output version information and exit."
 msgstr "ورژن کی معلومات دکھائیں اور باہر نکلیں۔"

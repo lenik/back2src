@@ -6,7 +6,7 @@ _back2src()
 	_init_completion || return
 
 	if [[ $cur == -* ]]; then
-		COMPREPLY=($(compgen -W '-n --dry-run -r --recursive --ignore-broken -i --interactive -v --verbose -q --quiet -h --help -V --version' -- "$cur"))
+		COMPREPLY=($(compgen -W '-n --dry-run -r --recursive --rooted --ignore-broken -i --interactive -v --verbose -q --quiet -h --help -V --version' -- "$cur"))
 		return
 	fi
 

@@ -92,12 +92,15 @@ Supported options:
 
 - `-n`, `--dry-run` - Show what would be done without making any changes
 - `-r`, `--recursive` - Also scan symlinks inside subdirectories of each target directory
+- `--rooted` - With `-r`, recursively process matching subdirectories while preserving their relative path from each `DIR` inside the source directory, and prune empty parent directories (e.g. `back2src --rooted -r work` moves `work/movie-a` into `/data/downloads/work/movie-a`)
 - `--ignore-broken` - Ignore broken symlinks instead of treating them as errors
 - `-i`, `--interactive` - Prompt before processing each directory
 - `-v`, `--verbose` - Print detailed output, including skipped directories and file moves
 - `-q`, `--quiet` - Suppress non-error output
 - `-h`, `--help` - Display help and exit
 - `-V`, `--version` - Output version information and exit
+
+> **Note:** Multiple symlinks pointing to the same source file are allowed when the source filesystem supports hard links (the first symlink receives the moved file, and subsequent symlinks become hard links to it).
 
 ## Build and test
 

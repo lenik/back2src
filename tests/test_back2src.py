@@ -134,7 +134,7 @@ class Back2SrcTests(unittest.TestCase):
         self.assertEqual((moved / "good_link").read_text(), "ok")
         self.assertTrue((moved / "dead_link").is_symlink())
 
-    def test_duplicate_target_symlinks_rejected(self) -> None:
+    def test_duplicate_target_symlinks_hardlinked(self) -> None:
         src = self.root / "src"
         src.mkdir()
         (src / "orig.txt").write_text("same")
@@ -145,9 +145,67 @@ class Back2SrcTests(unittest.TestCase):
         (work / "b.txt").symlink_to(src / "orig.txt")
 
         rc = back2src.main([str(work)])
+        self.assertEqual(rc, 0)
+        self.assertFalse(work.exists())
+        self.assertFalse((src / "orig.txt").exists())
+
+        a = src / "dup" / "a.txt"
+        b = src / "dup" / "b.txt"
+        self.assertTrue(a.is_file() and not a.is_symlink())
+        self.assertTrue(b.is_file() and not b.is_symlink())
+        self.assertEqual(a.read_text(), "same")
+        self.assertEqual(b.read_text(), "same")
+        self.assertEqual(a.stat().st_ino, b.stat().st_ino)
+        self.assertEqual(a.stat().st_nlink, 2)
+
+    def test_duplicate_target_symlinks_rejected_without_hardlink_support(self) -> None:
+        src = self.root / "src"
+        src.mkdir()
+        (src / "orig.txt").write_text("same")
+
+        work = self.root / "dup"
+        work.mkdir()
+        (work / "a.txt").symlink_to(src / "orig.txt")
+        (work / "b.txt").symlink_to(src / "orig.txt")
+
+        orig_fn = back2src.supports_hardlinks
+        back2src.supports_hardlinks = lambda _d, _f: False
+        try:
+            rc = back2src.main([str(work)])
+        finally:
+            back2src.supports_hardlinks = orig_fn
+
         self.assertEqual(rc, 1)
         self.assertTrue(work.is_dir())
         self.assertTrue((src / "orig.txt").is_file())
+
+    def test_rooted_preserves_subpath_and_prunes_empty_parents(self) -> None:
+        dl = self.root / "data" / "downloads"
+        tv = self.root / "data" / "tv"
+        dl.mkdir(parents=True)
+        tv.mkdir(parents=True)
+        (dl / "raw_m.mkv").write_text("movie")
+        (dl / "raw_m.srt").write_text("subs")
+        (tv / "ep01.mkv").write_text("episode1")
+
+        work = self.root / "work"
+        (work / "movie-a" / "subs").mkdir(parents=True)
+        (work / "movie-a" / "Movie A.mkv").symlink_to(dl / "raw_m.mkv")
+        (work / "movie-a" / "subs" / "Movie A.srt").symlink_to(dl / "raw_m.srt")
+        (work / "series" / "s01").mkdir(parents=True)
+        (work / "series" / "s01" / "E01.mkv").symlink_to(tv / "ep01.mkv")
+
+        rc = back2src.main(["--rooted", "-r", str(work)])
+        self.assertEqual(rc, 0)
+
+        # work/movie-a -> data/downloads/work/movie-a (preserving subtree)
+        self.assertEqual((dl / "work" / "movie-a" / "Movie A.mkv").read_text(), "movie")
+        self.assertEqual((dl / "work" / "movie-a" / "subs" / "Movie A.srt").read_text(), "subs")
+        # work/series/s01 -> data/tv/work/series/s01 (or work/series -> data/tv/work/series)
+        self.assertEqual((tv / "work" / "series" / "s01" / "E01.mkv").read_text(), "episode1")
+
+        # Empty parents pruned
+        self.assertFalse(work.exists())
 
     def test_destination_collision_rejected(self) -> None:
         src = self.root / "src"

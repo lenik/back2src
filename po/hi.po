@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:14+0800\n"
+"POT-Creation-Date: 2026-12-23 02:32+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -41,38 +41,42 @@ msgstr "यह परियोजना विचारहीन MIT-शैल�
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "कानून द्वारा अनुमत सीमा तक कोई वारंटी नहीं है।\n"
 
-#: src/back2src.py.in:276
+#: src/back2src.py.in:432
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "सिमलिंक वाली डाइरेक्ट्रियों को बैच-प्रोसेस करें: प्रत्येक डाइरेक्ट्री को उसके सिमलिंक लक्ष्यों की साझा मूल डाइरेक्ट्री में ले जाएँ, सिमलिंक हटाएँ, और मूल फ़ाइलों को सिमलिंक नाम से डाइरेक्ट्री में स्थानांतरित करें।"
 
-#: src/back2src.py.in:285
+#: src/back2src.py.in:441
 msgid "Directories to process."
 msgstr "प्रोसेस करने के लिए डाइरेक्ट्रियाँ।"
 
-#: src/back2src.py.in:291
+#: src/back2src.py.in:447
 msgid "Show what would be done without making any changes."
 msgstr "बिना कोई बदलाव किए दिखाएँ कि क्या किया जाएगा।"
 
-#: src/back2src.py.in:297
+#: src/back2src.py.in:453
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "प्रत्येक लक्ष्य डाइरेक्ट्री के उप-डाइरेक्ट्रियों के भीतर के सिमलिंक भी स्कैन करें।"
 
-#: src/back2src.py.in:302
+#: src/back2src.py.in:459
+msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
+msgstr "-r के साथ, प्रत्येक DIR से सापेक्ष पथ को मूल डाइरेक्ट्री में सुरक्षित रखते हुए मेल खाने वाली उप-डाइरेक्ट्रियों को पुनरावर्ती रूप से प्रोसेस करें और खाली मूल डाइरेक्ट्रियाँ हटाएँ।"
+
+#: src/back2src.py.in:467
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "टूटे हुए सिमलिंक को त्रुटि मानने के बजाय अनदेखा करें।"
 
-#: src/back2src.py.in:308
+#: src/back2src.py.in:473
 msgid "Prompt before processing each directory."
 msgstr "प्रत्येक डाइरेक्ट्री को प्रोसेस करने से पहले पूछें।"
 
-#: src/back2src.py.in:315
+#: src/back2src.py.in:480
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "छोड़ी गई डाइरेक्ट्रियों और फ़ाइल स्थानांतरण सहित विस्तृत आउटपुट प्रिंट करें।"
 
-#: src/back2src.py.in:321
+#: src/back2src.py.in:486
 msgid "Suppress non-error output."
 msgstr "गैर-त्रुटि आउटपुट दबाएँ।"
 
-#: src/back2src.py.in:327
+#: src/back2src.py.in:492
 msgid "Output version information and exit."
 msgstr "संस्करण जानकारी दिखाएँ और बाहर निकलें।"

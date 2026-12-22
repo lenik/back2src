@@ -2,12 +2,13 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:14+0800\n"
+"POT-Creation-Date: 2026-12-23 02:32+0800\n"
 "Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: src/back2src.py.in:57
+#, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "Droits d'auteur (C) {year} {author}\n"
 
@@ -31,38 +32,42 @@ msgstr "Ce projet rejette les licences de style MIT irréfléchies et les licenc
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "Il n'y a AUCUNE GARANTIE, dans les limites autorisées par la loi.\n"
 
-#: src/back2src.py.in:276
+#: src/back2src.py.in:432
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "Traiter par lots les répertoires contenant des liens symboliques : déplacer chaque répertoire dans le répertoire source commun de ses cibles, supprimer les liens symboliques et déplacer/renommer les fichiers originaux dans le répertoire."
 
-#: src/back2src.py.in:285
+#: src/back2src.py.in:441
 msgid "Directories to process."
 msgstr "Répertoires à traiter."
 
-#: src/back2src.py.in:291
+#: src/back2src.py.in:447
 msgid "Show what would be done without making any changes."
 msgstr "Afficher ce qui serait fait sans effectuer de modifications."
 
-#: src/back2src.py.in:297
+#: src/back2src.py.in:453
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "Analyser également les liens symboliques dans les sous-répertoires de chaque répertoire cible."
 
-#: src/back2src.py.in:302
+#: src/back2src.py.in:459
+msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
+msgstr "Avec -r, traiter récursivement les sous-répertoires correspondants en conservant leur chemin relatif depuis chaque DIR dans le répertoire source, puis supprimer les répertoires parents vides."
+
+#: src/back2src.py.in:467
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "Ignorer les liens symboliques cassés au lieu de les traiter comme des erreurs."
 
-#: src/back2src.py.in:308
+#: src/back2src.py.in:473
 msgid "Prompt before processing each directory."
 msgstr "Demander confirmation avant de traiter chaque répertoire."
 
-#: src/back2src.py.in:315
+#: src/back2src.py.in:480
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "Afficher une sortie détaillée, y compris les répertoires ignorés et les déplacements de fichiers."
 
-#: src/back2src.py.in:321
+#: src/back2src.py.in:486
 msgid "Suppress non-error output."
 msgstr "Supprimer les sorties hors erreurs."
 
-#: src/back2src.py.in:327
+#: src/back2src.py.in:492
 msgid "Output version information and exit."
 msgstr "Afficher les informations de version et quitter."

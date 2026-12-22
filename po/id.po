@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:14+0800\n"
+"POT-Creation-Date: 2026-12-23 02:32+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -41,38 +41,42 @@ msgstr "Proyek ini menolak lisensi gaya MIT yang tanpa pikir panjang dan lisensi
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "TIDAK ADA JAMINAN, sejauh yang diizinkan oleh hukum.\n"
 
-#: src/back2src.py.in:276
+#: src/back2src.py.in:432
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "Proses massal direktori yang berisi tautan simbolis: pindahkan setiap direktori ke direktori sumber bersama dari target tautannya, hapus tautan simbolis, lalu pindahkan dan ubah nama file asli ke dalam direktori."
 
-#: src/back2src.py.in:285
+#: src/back2src.py.in:441
 msgid "Directories to process."
 msgstr "Direktori yang akan diproses."
 
-#: src/back2src.py.in:291
+#: src/back2src.py.in:447
 msgid "Show what would be done without making any changes."
 msgstr "Tampilkan apa yang akan dilakukan tanpa membuat perubahan."
 
-#: src/back2src.py.in:297
+#: src/back2src.py.in:453
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "Pindai juga tautan simbolis di dalam subdirektori setiap direktori target."
 
-#: src/back2src.py.in:302
+#: src/back2src.py.in:459
+msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
+msgstr "Dengan -r, proses subdirektori yang cocok secara rekursif sambil mempertahankan jalur relatifnya dari setiap DIR di dalam direktori sumber, lalu hapus direktori induk yang kosong."
+
+#: src/back2src.py.in:467
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "Abaikan tautan simbolis yang rusak daripada memperlakukannya sebagai kesalahan."
 
-#: src/back2src.py.in:308
+#: src/back2src.py.in:473
 msgid "Prompt before processing each directory."
 msgstr "Minta konfirmasi sebelum memproses setiap direktori."
 
-#: src/back2src.py.in:315
+#: src/back2src.py.in:480
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "Cetak keluaran terperinci, termasuk direktori yang dilewati dan pemindahan file."
 
-#: src/back2src.py.in:321
+#: src/back2src.py.in:486
 msgid "Suppress non-error output."
 msgstr "Sembunyikan keluaran selain kesalahan."
 
-#: src/back2src.py.in:327
+#: src/back2src.py.in:492
 msgid "Output version information and exit."
 msgstr "Tampilkan informasi versi dan keluar."
