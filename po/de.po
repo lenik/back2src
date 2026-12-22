@@ -2,76 +2,80 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:35+0800\n"
+"POT-Creation-Date: 2026-12-23 02:44+0800\n"
 "Language: de\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/back2src.py.in:57
+#: src/back2src.py.in:92
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "Urheberrecht (C) {year} {author}\n"
 
-#: src/back2src.py.in:58
+#: src/back2src.py.in:93
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "Lizenz AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/back2src.py.in:59
+#: src/back2src.py.in:94
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "Dies ist freie Software: Sie dürfen sie frei ändern und weitergeben.\n"
 
-#: src/back2src.py.in:60
+#: src/back2src.py.in:95
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Dieses Projekt lehnt KI-Ausbeutung und KI-Hegemonie ab.\n"
 
-#: src/back2src.py.in:63
+#: src/back2src.py.in:98
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "Dieses Projekt lehnt gedankenlose MIT-Lizenzen und politisch naive BSD-Lizenzen ab.\n"
 
-#: src/back2src.py.in:67
+#: src/back2src.py.in:102
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "Es gibt KEINE GARANTIE, soweit gesetzlich zulässig.\n"
 
-#: src/back2src.py.in:441
+#: src/back2src.py.in:521
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "Verzeichnisse mit symbolischen Links stapelweise verarbeiten: Jedes Verzeichnis in das gemeinsame Quellverzeichnis seiner Linkziele verschieben, die Links entfernen und die Originaldateien unter den Linknamen hineinverschieben."
 
-#: src/back2src.py.in:450
+#: src/back2src.py.in:530
 msgid "Directories to process."
 msgstr "Zu verarbeitende Verzeichnisse."
 
-#: src/back2src.py.in:456
+#: src/back2src.py.in:536
 msgid "Show what would be done without making any changes."
 msgstr "Anzeigen, was getan würde, ohne Änderungen vorzunehmen."
 
-#: src/back2src.py.in:462
+#: src/back2src.py.in:542
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "Auch symbolische Links in Unterverzeichnissen jedes Zielverzeichnisses durchsuchen."
 
-#: src/back2src.py.in:468
+#: src/back2src.py.in:548
 msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
 msgstr "Mit -r passende Unterverzeichnisse rekursiv verarbeiten, dabei den relativen Pfad ab jedem DIR im Quellverzeichnis beibehalten und leere Elternverzeichnisse entfernen."
 
-#: src/back2src.py.in:477
+#: src/back2src.py.in:557
 msgid "Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)."
 msgstr "Mehrere symbolische Links auf dieselbe Quelldatei durch Erstellen von Hardlinks erlauben (sofern das Quelldateisystem dies unterstützt)."
 
-#: src/back2src.py.in:484
+#: src/back2src.py.in:568
+msgid "Pin and skip a directory if it contains a regular file of size >= SIZE (default: 1G; 0 disables pinning)."
+msgstr "Ein Verzeichnis anheften und überspringen, wenn es eine reguläre Datei mit Größe >= SIZE enthält (Standard: 1G; 0 deaktiviert dies)."
+
+#: src/back2src.py.in:575
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "Defekte symbolische Links ignorieren, statt sie als Fehler zu behandeln."
 
-#: src/back2src.py.in:490
+#: src/back2src.py.in:581
 msgid "Prompt before processing each directory."
 msgstr "Vor der Verarbeitung jedes Verzeichnisses nachfragen."
 
-#: src/back2src.py.in:497
+#: src/back2src.py.in:588
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "Ausführliche Ausgabe einschließlich übersprungener Verzeichnisse und Dateiverschiebungen anzeigen."
 
-#: src/back2src.py.in:503
+#: src/back2src.py.in:594
 msgid "Suppress non-error output."
 msgstr "Nicht-Fehler-Ausgaben unterdrücken."
 
-#: src/back2src.py.in:509
+#: src/back2src.py.in:600
 msgid "Output version information and exit."
 msgstr "Versionsinformationen ausgeben und beenden."

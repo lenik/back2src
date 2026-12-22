@@ -94,6 +94,7 @@ Supported options:
 - `-r`, `--recursive` - Also scan symlinks inside subdirectories of each target directory
 - `--rooted` - With `-r`, recursively process matching subdirectories while preserving their relative path from each `DIR` inside the source directory, and prune empty parent directories
 - `--hardlinks` - Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)
+- `-s`, `--pin-size SIZE` - Pin and skip a directory if it contains a regular file of size `>= SIZE` (default: `1G`; `0` disables pinning)
 - `--ignore-broken` - Ignore broken symlinks instead of treating them as errors
 - `-i`, `--interactive` - Prompt before processing each directory
 - `-v`, `--verbose` - Print detailed output, including skipped directories and file moves

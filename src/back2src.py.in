@@ -12,6 +12,7 @@ import argparse
 import gettext
 import locale
 import os
+import re
 import shutil
 import sys
 from dataclasses import dataclass
@@ -20,6 +21,40 @@ from typing import List, Optional, Sequence, TextIO, Tuple
 
 TEXT_DOMAIN = "back2src"
 __version__ = "@VERSION@"
+DEFAULT_PIN_SIZE = 1024 ** 3  # 1G
+
+_SIZE_UNITS = {
+    "": 1,
+    "b": 1,
+    "k": 1024,
+    "kb": 1024,
+    "kib": 1024,
+    "m": 1024 ** 2,
+    "mb": 1024 ** 2,
+    "mib": 1024 ** 2,
+    "g": 1024 ** 3,
+    "gb": 1024 ** 3,
+    "gib": 1024 ** 3,
+    "t": 1024 ** 4,
+    "tb": 1024 ** 4,
+    "tib": 1024 ** 4,
+    "p": 1024 ** 5,
+    "pb": 1024 ** 5,
+    "pib": 1024 ** 5,
+}
+
+
+def parse_size(spec: str) -> int:
+    """Parse a human-readable byte size (e.g. '1G', '512M', '0')."""
+    s = spec.strip()
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*([a-zA-Z]*)", s)
+    if not m:
+        raise argparse.ArgumentTypeError(f"invalid size: {spec!r}")
+    num = float(m.group(1))
+    unit = m.group(2).lower()
+    if unit not in _SIZE_UNITS:
+        raise argparse.ArgumentTypeError(f"unknown size unit in: {spec!r}")
+    return int(num * _SIZE_UNITS[unit])
 
 
 def init_i18n(argv0: str) -> gettext.NullTranslations:
@@ -140,6 +175,35 @@ def supports_hardlinks(src_dir: Path, sample_file: Path) -> bool:
         return True
 
 
+def find_pinned_file(
+    dir_path: Path,
+    pin_size: int,
+    *,
+    recursive: bool = False,
+) -> Optional[Tuple[Path, int]]:
+    """Return (rel_path, size) of the first regular (non-symlink) file >= pin_size."""
+    if pin_size <= 0:
+        return None
+
+    def _visit(current: Path) -> Optional[Tuple[Path, int]]:
+        with os.scandir(current) as it:
+            entries = sorted(it, key=lambda e: e.name)
+        for entry in entries:
+            if entry.is_symlink():
+                continue
+            if entry.is_file(follow_symlinks=False):
+                size = entry.stat(follow_symlinks=False).st_size
+                if size >= pin_size:
+                    return Path(entry.path).relative_to(dir_path), size
+            elif recursive and entry.is_dir(follow_symlinks=False):
+                found = _visit(Path(entry.path))
+                if found is not None:
+                    return found
+        return None
+
+    return _visit(dir_path)
+
+
 def process_directory(
     raw_dir: str,
     *,
@@ -150,6 +214,7 @@ def process_directory(
     ignore_broken: bool = False,
     interactive: bool = False,
     hardlinks: bool = False,
+    pin_size: int = DEFAULT_PIN_SIZE,
     dest_rel: Optional[Path] = None,
 ) -> ProcessResult:
     """Process a single directory according to back2src rules."""
@@ -184,6 +249,18 @@ def process_directory(
 
     if not symlinks:
         return ProcessResult("skipped", f"{raw_dir}: no symlinks found")
+
+    try:
+        pinned = find_pinned_file(dir_path, pin_size, recursive=recursive)
+    except OSError as exc:
+        return ProcessResult("error", f"{raw_dir}: failed to stat files: {exc}")
+
+    if pinned is not None:
+        pin_rel, pin_bytes = pinned
+        return ProcessResult(
+            "skipped",
+            f"{raw_dir}: pinned (file {pin_rel} is {pin_bytes} bytes >= {pin_size})",
+        )
 
     source_dirs = {entry.target_dir for entry in symlinks}
     if len(source_dirs) > 1:
@@ -330,6 +407,7 @@ def process_rooted(
     ignore_broken: bool = False,
     interactive: bool = False,
     hardlinks: bool = False,
+    pin_size: int = DEFAULT_PIN_SIZE,
 ) -> List[ProcessResult]:
     """Recursively process subdirectories under raw_dir, preserving relative paths
     from raw_dir inside each common source directory, and pruning empty parents."""
@@ -375,6 +453,7 @@ def process_rooted(
                 ignore_broken=ignore_broken,
                 interactive=interactive,
                 hardlinks=hardlinks,
+                pin_size=pin_size,
                 dest_rel=dest_rel,
             )
             results.append(res)
@@ -404,6 +483,7 @@ def process_rooted(
                 ignore_broken=ignore_broken,
                 interactive=interactive,
                 hardlinks=hardlinks,
+                pin_size=pin_size,
             )
             results.append(res)
             return False
@@ -479,6 +559,17 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "-s",
+        "--pin-size",
+        metavar="SIZE",
+        type=parse_size,
+        default=DEFAULT_PIN_SIZE,
+        help=_(
+            "Pin and skip a directory if it contains a regular file of size >= SIZE "
+            "(default: 1G; 0 disables pinning)."
+        ),
+    )
+    parser.add_argument(
         "--ignore-broken",
         action="store_true",
         help=_("Ignore broken symlinks instead of treating them as errors."),
@@ -535,6 +626,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 ignore_broken=args.ignore_broken,
                 interactive=args.interactive,
                 hardlinks=args.hardlinks,
+                pin_size=args.pin_size,
             )
         else:
             results = [
@@ -547,6 +639,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     ignore_broken=args.ignore_broken,
                     interactive=args.interactive,
                     hardlinks=args.hardlinks,
+                    pin_size=args.pin_size,
                 )
             ]
         for result in results:

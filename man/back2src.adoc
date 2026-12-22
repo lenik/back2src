@@ -47,6 +47,10 @@ For each _DIR_:
   Allow multiple symbolic links pointing to the same source file by creating
   hard links (when supported by the source filesystem).
 
+*-s, --pin-size* _SIZE_::
+  Pin and skip a directory if it contains a regular (non-symlink) file whose
+  size is at least _SIZE_ (default: *1G*; *0* disables pinning).
+
 *--ignore-broken*::
   Ignore broken symbolic links instead of treating them as errors.
 

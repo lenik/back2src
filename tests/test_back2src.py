@@ -214,6 +214,39 @@ class Back2SrcTests(unittest.TestCase):
         # Empty parents pruned
         self.assertFalse(work.exists())
 
+    def test_parse_size(self) -> None:
+        self.assertEqual(back2src.parse_size("0"), 0)
+        self.assertEqual(back2src.parse_size("512"), 512)
+        self.assertEqual(back2src.parse_size("1K"), 1024)
+        self.assertEqual(back2src.parse_size("2M"), 2 * 1024 ** 2)
+        self.assertEqual(back2src.parse_size("1G"), 1024 ** 3)
+        self.assertEqual(back2src.parse_size("1.5K"), 1536)
+
+    def test_pin_size_skips_dir_with_large_regular_file(self) -> None:
+        src = self.root / "src"
+        src.mkdir()
+        # Source file is large (2048 bytes) — symlinks to large files should NOT pin the dir
+        (src / "big_src.bin").write_bytes(b"x" * 2048)
+
+        work = self.root / "bundle"
+        work.mkdir()
+        (work / "link.bin").symlink_to(src / "big_src.bin")
+        # Regular file in work dir is 1024 bytes
+        (work / "local.bin").write_bytes(b"y" * 1024)
+
+        # With -s 1K: local.bin (1024 >= 1024) pins and skips the directory
+        rc = back2src.main(["-s", "1K", str(work)])
+        self.assertEqual(rc, 0)
+        self.assertTrue(work.is_dir())
+        self.assertTrue((src / "big_src.bin").is_file())
+
+        # With -s 0 (disabled): directory is processed even though local.bin is 1024 bytes
+        rc = back2src.main(["-s", "0", str(work)])
+        self.assertEqual(rc, 0)
+        self.assertFalse(work.exists())
+        self.assertTrue((src / "bundle" / "link.bin").is_file())
+        self.assertTrue((src / "bundle" / "local.bin").is_file())
+
     def test_destination_collision_rejected(self) -> None:
         src = self.root / "src"
         src.mkdir()

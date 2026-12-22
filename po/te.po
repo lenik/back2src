@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:35+0800\n"
+"POT-Creation-Date: 2026-12-23 02:44+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,71 +16,75 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/back2src.py.in:57
+#: src/back2src.py.in:92
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "కాపీరైట్ (C) {year} {author}\n"
 
-#: src/back2src.py.in:58
+#: src/back2src.py.in:93
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "లైసెన్స్ AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/back2src.py.in:59
+#: src/back2src.py.in:94
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "ఇది ఉచిత సాఫ్ట్‌వేర్: మీరు దీనిని మార్చడానికి మరియు పునఃపంపిణీ చేయడానికి స్వతంత్రులు.\n"
 
-#: src/back2src.py.in:60
+#: src/back2src.py.in:95
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "ఈ ప్రాజెక్ట్ AI దోపిడీ మరియు AI ఆధిపత్యాన్ని వ్యతిరేకిస్తుంది.\n"
 
-#: src/back2src.py.in:63
+#: src/back2src.py.in:98
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "ఈ ప్రాజెక్ట్ అనాలోచిత MIT-శైలి లైసెన్సింగ్ మరియు రాజకీయంగా అమాయక BSD-శైలి లైసెన్సింగ్‌ను తిరస్కరిస్తుంది.\n"
 
-#: src/back2src.py.in:67
+#: src/back2src.py.in:102
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "చట్టం అనుమతించిన మేరకు ఎటువంటి వారంటీ లేదు.\n"
 
-#: src/back2src.py.in:441
+#: src/back2src.py.in:521
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "సిమ్‌లింక్‌లు ఉన్న డైరెక్టరీలను బ్యాచ్-ప్రాసెస్ చేయండి: ప్రతి డైరెక్టరీని దాని సిమ్‌లింక్ లక్ష్యాల ఉమ్మడి మూల డైరెక్టరీలోకి తరలించి, సిమ్‌లింక్‌లను తొలగించి, అసలు ఫైళ్లను సిమ్‌లింక్ పేరుతో డైరెక్టరీలోకి తరలించండి."
 
-#: src/back2src.py.in:450
+#: src/back2src.py.in:530
 msgid "Directories to process."
 msgstr "ప్రాసెస్ చేయాల్సిన డైరెక్టరీలు."
 
-#: src/back2src.py.in:456
+#: src/back2src.py.in:536
 msgid "Show what would be done without making any changes."
 msgstr "ఎలాంటి మార్పులు చేయకుండా ఏమి జరుగుతుందో చూపించు."
 
-#: src/back2src.py.in:462
+#: src/back2src.py.in:542
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "ప్రతి లక్ష్య డైరెక్టరీ యొక్క ఉప-డైరెక్టరీలలోని సిమ్‌లింక్‌లను కూడా స్కాన్ చేయండి."
 
-#: src/back2src.py.in:468
+#: src/back2src.py.in:548
 msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
 msgstr "-r తో, ప్రతి DIR నుండి సాపేక్ష మార్గాన్ని మూల డైరెక్టరీలో నిలుపుకుంటూ సరిపోలే ఉప-డाइరెక్టరీలను పునరావృతంగా ప్రాసెస్ చేసి, ఖాళీ పేరెంట్ డైరెక్టరీలను తొలగించండి."
 
-#: src/back2src.py.in:477
+#: src/back2src.py.in:557
 msgid "Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)."
 msgstr "మూల ఫైల్‌సిస్టమ్ మద్దతు ఇచ్చినప్పుడు హార్డ్ లింక్‌లను సృష్టించడం ద్వారా ఒకే మూల ఫైల్‌ను సూచించే బహుళ సిమ్‌లింక్‌లను అనుమతించండి."
 
-#: src/back2src.py.in:484
+#: src/back2src.py.in:568
+msgid "Pin and skip a directory if it contains a regular file of size >= SIZE (default: 1G; 0 disables pinning)."
+msgstr "డైరెక్టరీలో SIZE లేదా అంతకంటే ఎక్కువ పరిమాణం గల సాధారణ ఫైల్ ఉంటే దానిని పిన్ చేసి దాటవేయండి (డిఫాల్ట్: 1G; 0 నిలిపివేస్తుంది)."
+
+#: src/back2src.py.in:575
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "విరిగిన సిమ్‌లింక్‌లను లోపాలుగా పరిగణించకుండా విస్మరించండి."
 
-#: src/back2src.py.in:490
+#: src/back2src.py.in:581
 msgid "Prompt before processing each directory."
 msgstr "ప్రతి డైరెక్టరీని ప్రాసెస్ చేసే ముందు అడగండి."
 
-#: src/back2src.py.in:497
+#: src/back2src.py.in:588
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "దాటవేసిన డైరెక్టరీలు మరియు ఫైల్ మార్పులతో సహా వివరణాత్మక అవుట్‌పుట్‌ను ముద్రించండి."
 
-#: src/back2src.py.in:503
+#: src/back2src.py.in:594
 msgid "Suppress non-error output."
 msgstr "లోపం కాని అవుట్‌పుట్‌ను అణచివేయండి."
 
-#: src/back2src.py.in:509
+#: src/back2src.py.in:600
 msgid "Output version information and exit."
 msgstr "వెర్షన్ సమాచారాన్ని చూపి నిష్క్రమించండి."

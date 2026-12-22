@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:35+0800\n"
+"POT-Creation-Date: 2026-12-23 02:44+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,71 +16,75 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/back2src.py.in:57
+#: src/back2src.py.in:92
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "کاپی رائٹ (C) {year} {author}\n"
 
-#: src/back2src.py.in:58
+#: src/back2src.py.in:93
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "لائسنس AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/back2src.py.in:59
+#: src/back2src.py.in:94
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "یہ آزاد سافٹ ویئر ہے: آپ اسے تبدیل کرنے اور دوبارہ تقسیم کرنے کے لیے آزاد ہیں۔\n"
 
-#: src/back2src.py.in:60
+#: src/back2src.py.in:95
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "یہ منصوبہ AI کے استحصال اور AI کی بالادستی کی مخالفت کرتا ہے۔\n"
 
-#: src/back2src.py.in:63
+#: src/back2src.py.in:98
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "یہ منصوبہ بے سوچے سمجھے MIT طرز کے لائسنس اور سیاسی طور پر سادہ لوح BSD طرز کے لائسنس کو مسترد کرتا ہے۔\n"
 
-#: src/back2src.py.in:67
+#: src/back2src.py.in:102
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "قانون کی اجازت کی حد تک کوئی وارنٹی نہیں ہے۔\n"
 
-#: src/back2src.py.in:441
+#: src/back2src.py.in:521
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "سم لنکس والی ڈائریکٹریز کو بیچ پروسیس کریں: ہر ڈائریکٹری کو اس کے سم لنک اہداف کی مشترکہ سورس ڈائریکٹری میں منتقل کریں، سم لنکس حذف کریں، اور اصل فائلوں کو سم لنک نام سے ڈائریکٹری میں منتقل کریں۔"
 
-#: src/back2src.py.in:450
+#: src/back2src.py.in:530
 msgid "Directories to process."
 msgstr "پروسیس کرنے کے لیے ڈائریکٹریز۔"
 
-#: src/back2src.py.in:456
+#: src/back2src.py.in:536
 msgid "Show what would be done without making any changes."
 msgstr "بغیر کسی تبدیلی کے دکھائیں کہ کیا کیا جائے گا۔"
 
-#: src/back2src.py.in:462
+#: src/back2src.py.in:542
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "ہر ہدف ڈائریکٹری کی ذیلی ڈائریکٹریز کے اندر موجود سم لنکس کو بھی اسکین کریں۔"
 
-#: src/back2src.py.in:468
+#: src/back2src.py.in:548
 msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
 msgstr "-r کے ساتھ، ہر DIR سے نسبتی راستہ سورس ڈائریکٹری میں برقرار رکھتے ہوئے مماثل ذیلی ڈائریکٹریز کو تکراری طور پر پروسیس کریں اور خالی پیرنٹ ڈائریکٹریز حذف کریں۔"
 
-#: src/back2src.py.in:477
+#: src/back2src.py.in:557
 msgid "Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)."
 msgstr "ہارڈ لنکس بنا کر ایک ہی سورس فائل کی طرف اشارہ کرنے والے متعدد سم لنکس کی اجازت دیں (جب سورس فائل سسٹم اس کی حمایت کرتا ہو)۔"
 
-#: src/back2src.py.in:484
+#: src/back2src.py.in:568
+msgid "Pin and skip a directory if it contains a regular file of size >= SIZE (default: 1G; 0 disables pinning)."
+msgstr "اگر ڈائریکٹری میں SIZE یا اس سے بڑی عام فائل موجود ہو تو اسے پن کر کے چھوڑ دیں (ڈیفالٹ: 1G؛ 0 غیر فعال کرتا ہے)۔"
+
+#: src/back2src.py.in:575
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "ٹوٹے ہوئے سم لنکس کو خرابی سمجھنے کے بجائے نظر انداز کریں۔"
 
-#: src/back2src.py.in:490
+#: src/back2src.py.in:581
 msgid "Prompt before processing each directory."
 msgstr "ہر ڈائریکٹری کو پروسیس کرنے سے پہلے تصدیق پوچھیں۔"
 
-#: src/back2src.py.in:497
+#: src/back2src.py.in:588
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "چھوڑی گئی ڈائریکٹریز اور فائل کی منتقلی سمیت تفصیلی آؤٹ پٹ پرنٹ کریں۔"
 
-#: src/back2src.py.in:503
+#: src/back2src.py.in:594
 msgid "Suppress non-error output."
 msgstr "غیر خرابی آؤٹ پٹ کو چھپائیں۔"
 
-#: src/back2src.py.in:509
+#: src/back2src.py.in:600
 msgid "Output version information and exit."
 msgstr "ورژن کی معلومات دکھائیں اور باہر نکلیں۔"
