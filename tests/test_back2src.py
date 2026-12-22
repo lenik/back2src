@@ -134,7 +134,7 @@ class Back2SrcTests(unittest.TestCase):
         self.assertEqual((moved / "good_link").read_text(), "ok")
         self.assertTrue((moved / "dead_link").is_symlink())
 
-    def test_duplicate_target_symlinks_hardlinked(self) -> None:
+    def test_duplicate_target_symlinks_require_hardlinks_flag(self) -> None:
         src = self.root / "src"
         src.mkdir()
         (src / "orig.txt").write_text("same")
@@ -144,7 +144,14 @@ class Back2SrcTests(unittest.TestCase):
         (work / "a.txt").symlink_to(src / "orig.txt")
         (work / "b.txt").symlink_to(src / "orig.txt")
 
+        # Without --hardlinks: rejected
         rc = back2src.main([str(work)])
+        self.assertEqual(rc, 1)
+        self.assertTrue(work.is_dir())
+        self.assertTrue((src / "orig.txt").is_file())
+
+        # With --hardlinks: moved + hard-linked
+        rc = back2src.main(["--hardlinks", str(work)])
         self.assertEqual(rc, 0)
         self.assertFalse(work.exists())
         self.assertFalse((src / "orig.txt").exists())
@@ -171,7 +178,7 @@ class Back2SrcTests(unittest.TestCase):
         orig_fn = back2src.supports_hardlinks
         back2src.supports_hardlinks = lambda _d, _f: False
         try:
-            rc = back2src.main([str(work)])
+            rc = back2src.main(["--hardlinks", str(work)])
         finally:
             back2src.supports_hardlinks = orig_fn
 

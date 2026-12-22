@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:32+0800\n"
+"POT-Creation-Date: 2026-12-23 02:35+0800\n"
 "Language: zh_TW\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -32,42 +32,46 @@ msgstr "本專案拒絕盲目的 MIT 式授權與政治天真的 BSD 式授權�
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "在法律允許的範圍內，不提供任何擔保。\n"
 
-#: src/back2src.py.in:432
+#: src/back2src.py.in:441
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "批次處理包含符號連結的目錄：將每個目錄移回其符號連結目標所在的共同原目錄，刪除符號連結，並將原檔案依符號連結名稱重新命名後移入該目錄。"
 
-#: src/back2src.py.in:441
+#: src/back2src.py.in:450
 msgid "Directories to process."
 msgstr "要處理的目錄。"
 
-#: src/back2src.py.in:447
+#: src/back2src.py.in:456
 msgid "Show what would be done without making any changes."
 msgstr "顯示將要執行的操作，但不作任何修改。"
 
-#: src/back2src.py.in:453
+#: src/back2src.py.in:462
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "同時掃描每個目標目錄的子目錄中的符號連結。"
 
-#: src/back2src.py.in:459
+#: src/back2src.py.in:468
 msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
 msgstr "配合 -r 使用，遞迴處理符合條件的子目錄，在原目錄中保留從起始目錄參數到該子目錄的相對路徑，並清理空父目錄。"
 
-#: src/back2src.py.in:467
+#: src/back2src.py.in:477
+msgid "Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)."
+msgstr "透過建立硬連結允許多個符號連結指向同一個原檔案（當原檔案系統支援硬連結時）。"
+
+#: src/back2src.py.in:484
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "忽略損壞的符號連結，而不是將其視為錯誤。"
 
-#: src/back2src.py.in:473
+#: src/back2src.py.in:490
 msgid "Prompt before processing each directory."
 msgstr "處理每個目錄前提示確認。"
 
-#: src/back2src.py.in:480
+#: src/back2src.py.in:497
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "輸出詳細資訊，包括跳過的目錄和檔案移動記錄。"
 
-#: src/back2src.py.in:486
+#: src/back2src.py.in:503
 msgid "Suppress non-error output."
 msgstr "抑制非錯誤輸出。"
 
-#: src/back2src.py.in:492
+#: src/back2src.py.in:509
 msgid "Output version information and exit."
 msgstr "輸出版本資訊並退出。"

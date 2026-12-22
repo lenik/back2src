@@ -43,6 +43,10 @@ For each _DIR_:
   relative path from each _DIR_ inside the source directory, and prune empty
   parent directories.
 
+*--hardlinks*::
+  Allow multiple symbolic links pointing to the same source file by creating
+  hard links (when supported by the source filesystem).
+
 *--ignore-broken*::
   Ignore broken symbolic links instead of treating them as errors.
 

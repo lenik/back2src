@@ -3,6 +3,8 @@ back2src (0.0.3) unstable; urgency=medium
   * Allow multiple symlinks to the same source file via hard links when
     supported by the source mount; add --rooted option for recursive
     subpath preservation and empty-parent pruning.
+  * Require --hardlinks to enable hard-linking duplicate source targets,
+    and add visual examples for --rooted and --hardlinks in README.
 
  -- Lenik (谢继雷) <lenik@bodz.net>  Wed, 23 Dec 2026 02:32:49 +0800
 

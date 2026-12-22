@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:32+0800\n"
+"POT-Creation-Date: 2026-12-23 02:35+0800\n"
 "Language: de\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -32,42 +32,46 @@ msgstr "Dieses Projekt lehnt gedankenlose MIT-Lizenzen und politisch naive BSD-L
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "Es gibt KEINE GARANTIE, soweit gesetzlich zulässig.\n"
 
-#: src/back2src.py.in:432
+#: src/back2src.py.in:441
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "Verzeichnisse mit symbolischen Links stapelweise verarbeiten: Jedes Verzeichnis in das gemeinsame Quellverzeichnis seiner Linkziele verschieben, die Links entfernen und die Originaldateien unter den Linknamen hineinverschieben."
 
-#: src/back2src.py.in:441
+#: src/back2src.py.in:450
 msgid "Directories to process."
 msgstr "Zu verarbeitende Verzeichnisse."
 
-#: src/back2src.py.in:447
+#: src/back2src.py.in:456
 msgid "Show what would be done without making any changes."
 msgstr "Anzeigen, was getan würde, ohne Änderungen vorzunehmen."
 
-#: src/back2src.py.in:453
+#: src/back2src.py.in:462
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "Auch symbolische Links in Unterverzeichnissen jedes Zielverzeichnisses durchsuchen."
 
-#: src/back2src.py.in:459
+#: src/back2src.py.in:468
 msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
 msgstr "Mit -r passende Unterverzeichnisse rekursiv verarbeiten, dabei den relativen Pfad ab jedem DIR im Quellverzeichnis beibehalten und leere Elternverzeichnisse entfernen."
 
-#: src/back2src.py.in:467
+#: src/back2src.py.in:477
+msgid "Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)."
+msgstr "Mehrere symbolische Links auf dieselbe Quelldatei durch Erstellen von Hardlinks erlauben (sofern das Quelldateisystem dies unterstützt)."
+
+#: src/back2src.py.in:484
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "Defekte symbolische Links ignorieren, statt sie als Fehler zu behandeln."
 
-#: src/back2src.py.in:473
+#: src/back2src.py.in:490
 msgid "Prompt before processing each directory."
 msgstr "Vor der Verarbeitung jedes Verzeichnisses nachfragen."
 
-#: src/back2src.py.in:480
+#: src/back2src.py.in:497
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "Ausführliche Ausgabe einschließlich übersprungener Verzeichnisse und Dateiverschiebungen anzeigen."
 
-#: src/back2src.py.in:486
+#: src/back2src.py.in:503
 msgid "Suppress non-error output."
 msgstr "Nicht-Fehler-Ausgaben unterdrücken."
 
-#: src/back2src.py.in:492
+#: src/back2src.py.in:509
 msgid "Output version information and exit."
 msgstr "Versionsinformationen ausgeben und beenden."

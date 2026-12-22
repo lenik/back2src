@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:32+0800\n"
+"POT-Creation-Date: 2026-12-23 02:35+0800\n"
 "Language: eo\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -32,42 +32,46 @@ msgstr "Ĉi tiu projekto malakceptas senpensan MIT-stilan permesilon kaj politik
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "Ekzistas NENIU GARANTIO, laŭ la leĝa permeso.\n"
 
-#: src/back2src.py.in:432
+#: src/back2src.py.in:441
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "Amastrakti dosierujojn kun simbolaj ligiloj: movi ĉiun dosierujon en la komunan fontdosierujon de ĝiaj ligilceloj, forigi la ligilojn, kaj movi+alinomi la originalajn dosierojn en la dosierujon."
 
-#: src/back2src.py.in:441
+#: src/back2src.py.in:450
 msgid "Directories to process."
 msgstr "Dosierujoj por trakti."
 
-#: src/back2src.py.in:447
+#: src/back2src.py.in:456
 msgid "Show what would be done without making any changes."
 msgstr "Montri kio estus farita sen fari ŝanĝojn."
 
-#: src/back2src.py.in:453
+#: src/back2src.py.in:462
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "Ankaŭ skani simbolajn ligilojn en subdosierujoj de ĉiu cela dosierujo."
 
-#: src/back2src.py.in:459
+#: src/back2src.py.in:468
 msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
 msgstr "Kun -r, rikure trakti kongruajn subdosierujojn konservante ilian relativan vojon de ĉiu DIR en la fontdosierujo, kaj forigi malplenajn patrajn dosierujojn."
 
-#: src/back2src.py.in:467
+#: src/back2src.py.in:477
+msgid "Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)."
+msgstr "Permesi plurajn simbolajn ligilojn al la sama fontdosiero kreante malmolajn ligilojn (kiam la fonta dosiersistemo subtenas tion)."
+
+#: src/back2src.py.in:484
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "Ignori rompitajn simbolajn ligilojn anstataŭ trakti ilin kiel erarojn."
 
-#: src/back2src.py.in:473
+#: src/back2src.py.in:490
 msgid "Prompt before processing each directory."
 msgstr "Demandu antaŭ ol trakti ĉiun dosierujon."
 
-#: src/back2src.py.in:480
+#: src/back2src.py.in:497
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "Presi detalan eligon, inkluzive de preterpasitaj dosierujoj kaj dosiermovoj."
 
-#: src/back2src.py.in:486
+#: src/back2src.py.in:503
 msgid "Suppress non-error output."
 msgstr "Subpremi ne-eraran eligon."
 
-#: src/back2src.py.in:492
+#: src/back2src.py.in:509
 msgid "Output version information and exit."
 msgstr "Eligi versian informon kaj eliri."

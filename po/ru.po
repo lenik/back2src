@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:32+0800\n"
+"POT-Creation-Date: 2026-12-23 02:35+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -42,42 +42,46 @@ msgstr "Этот проект отвергает бездумное лиценз
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "НИКАКИХ ГАРАНТИЙ не предоставляется в пределах, допускаемых законом.\n"
 
-#: src/back2src.py.in:432
+#: src/back2src.py.in:441
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "Пакетная обработка каталогов с символическими ссылками: перемещение каждого каталога в общий исходный каталог целей ссылок, удаление ссылок и перемещение/переименование исходных файлов в каталог."
 
-#: src/back2src.py.in:441
+#: src/back2src.py.in:450
 msgid "Directories to process."
 msgstr "Каталоги для обработки."
 
-#: src/back2src.py.in:447
+#: src/back2src.py.in:456
 msgid "Show what would be done without making any changes."
 msgstr "Показать, что будет сделано, без внесения изменений."
 
-#: src/back2src.py.in:453
+#: src/back2src.py.in:462
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "Также сканировать символические ссылки внутри подкаталогов каждого целевого каталога."
 
-#: src/back2src.py.in:459
+#: src/back2src.py.in:468
 msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
 msgstr "С -r рекурсивно обрабатывать подходящие подкаталоги, сохраняя их относительный путь от каждого DIR внутри исходного каталога, и удалять пустые родительские каталоги."
 
-#: src/back2src.py.in:467
+#: src/back2src.py.in:477
+msgid "Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)."
+msgstr "Разрешить несколько символических ссылок на один и тот же исходный файл путём создания жёстких ссылок (если это поддерживается исходной файловой системой)."
+
+#: src/back2src.py.in:484
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "Игнорировать битые символические ссылки вместо того, чтобы считать их ошибками."
 
-#: src/back2src.py.in:473
+#: src/back2src.py.in:490
 msgid "Prompt before processing each directory."
 msgstr "Запрашивать подтверждение перед обработкой каждого каталога."
 
-#: src/back2src.py.in:480
+#: src/back2src.py.in:497
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "Выводить подробную информацию, включая пропущенные каталоги и перемещения файлов."
 
-#: src/back2src.py.in:486
+#: src/back2src.py.in:503
 msgid "Suppress non-error output."
 msgstr "Подавлять вывод, не являющийся ошибками."
 
-#: src/back2src.py.in:492
+#: src/back2src.py.in:509
 msgid "Output version information and exit."
 msgstr "Вывести информацию о версии и выйти."

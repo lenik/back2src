@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:32+0800\n"
+"POT-Creation-Date: 2026-12-23 02:35+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -42,42 +42,46 @@ msgstr "Detta projekt avvisar tanklös MIT-licensiering och politiskt naiv BSD-l
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "Det finns INGEN GARANTI, i den utsträckning som lagen tillåter.\n"
 
-#: src/back2src.py.in:432
+#: src/back2src.py.in:441
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "Batchbearbeta kataloger med symboliska länkar: flytta varje katalog till den gemensamma källkatalogen för länkmålen, ta bort länkarna och flytta/byt namn på originalfilerna in i katalogen."
 
-#: src/back2src.py.in:441
+#: src/back2src.py.in:450
 msgid "Directories to process."
 msgstr "Kataloger att bearbeta."
 
-#: src/back2src.py.in:447
+#: src/back2src.py.in:456
 msgid "Show what would be done without making any changes."
 msgstr "Visa vad som skulle göras utan att göra några ändringar."
 
-#: src/back2src.py.in:453
+#: src/back2src.py.in:462
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "Skanna även symboliska länkar i underkataloger till varje målkatalog."
 
-#: src/back2src.py.in:459
+#: src/back2src.py.in:468
 msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
 msgstr "Med -r, bearbeta matchande underkataloger rekursivt och bevara deras relativa sökväg från varje DIR i källkatalogen samt ta bort tomma överordnade kataloger."
 
-#: src/back2src.py.in:467
+#: src/back2src.py.in:477
+msgid "Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)."
+msgstr "Tillåt flera symboliska länkar som pekar på samma källfil genom att skapa hårda länkar (när källfilsystemet stöder det)."
+
+#: src/back2src.py.in:484
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "Ignorera trasiga symboliska länkar istället för att behandla dem som fel."
 
-#: src/back2src.py.in:473
+#: src/back2src.py.in:490
 msgid "Prompt before processing each directory."
 msgstr "Fråga innan varje katalog bearbetas."
 
-#: src/back2src.py.in:480
+#: src/back2src.py.in:497
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "Skriv ut detaljerad utdata, inklusive överhoppade kataloger och filflyttar."
 
-#: src/back2src.py.in:486
+#: src/back2src.py.in:503
 msgid "Suppress non-error output."
 msgstr "Undertryck utdata som inte är fel."
 
-#: src/back2src.py.in:492
+#: src/back2src.py.in:509
 msgid "Output version information and exit."
 msgstr "Visa versionsinformation och avsluta."

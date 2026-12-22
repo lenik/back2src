@@ -92,7 +92,8 @@ back2src [OPTION]... DIRS...
 
 - `-n`, `--dry-run` - 仅预览将要执行的操作，不修改文件系统
 - `-r`, `--recursive` - 递归扫描目标目录子目录中的符号链接
-- `--rooted` - 配合 `-r` 使用：递归扫描每个子目录，在原目录中按起始目录参数到该子目录的相对路径构造目录结构并移入（例如 `back2src --rooted -r work` 会将 `work/movie-a` 移至 `/data/downloads/work/movie-a`），随后清理空父目录
+- `--rooted` - 配合 `-r` 使用：递归扫描每个子目录，在原目录中按起始目录参数到该子目录的相对路径构造目录结构并移入，随后清理空父目录
+- `--hardlinks` - 当原目录所在文件系统支持硬链接时，允许多个符号链接指向同一个原文件（通过创建硬链接实现）
 - `--ignore-broken` - 忽略损坏（悬空）的符号链接，而非视为错误
 - `-i`, `--interactive` - 处理每个目录前交互确认
 - `-v`, `--verbose` - 输出详细信息（包括跳过的目录和逐个文件移动记录）
@@ -100,7 +101,75 @@ back2src [OPTION]... DIRS...
 - `-h`, `--help` - 显示帮助并退出
 - `-V`, `--version` - 显示版本信息并退出
 
-> **说明**：当原目录所在文件系统支持硬链接时，允许多个符号链接指向同一个原文件（第一个符号链接位置接收移动后的原文件，其余位置自动创建硬链接）。
+### 示例：`--rooted -r`（保留相对路径子树并清理空父目录）
+
+处理前：
+
+```text
+/
+├── data/
+│   ├── downloads/
+│   │   ├── raw_m.mkv
+│   │   └── raw_m.srt
+│   └── tv/
+│       └── ep01.mkv
+└── work/
+    ├── movie-a/
+    │   ├── Movie A.mkv     -> /data/downloads/raw_m.mkv
+    │   └── subs/
+    │       └── Movie A.srt -> /data/downloads/raw_m.srt
+    └── series/
+        └── s01/
+            └── E01.mkv     -> /data/tv/ep01.mkv
+```
+
+执行：
+
+```bash
+back2src --rooted -r work
+```
+
+处理后（`work/` 变空后会被自动清理）：
+
+```text
+/
+└── data/
+    ├── downloads/
+    │   └── work/
+    │       └── movie-a/
+    │           ├── Movie A.mkv
+    │           └── subs/
+    │               └── Movie A.srt
+    └── tv/
+        └── work/
+            └── series/
+                └── s01/
+                    └── E01.mkv
+```
+
+### 示例：`--hardlinks`（多个符号链接指向同一个原文件）
+
+默认情况下，若目录内存在多个符号链接指向同一个原文件，会报错跳过。传入 `--hardlinks` 且原目录文件系统支持硬链接时，会自动对后续别名创建硬链接：
+
+```text
+# 处理前
+/data/src/raw.mkv
+/work/edition/
+├── Default.mkv  -> /data/src/raw.mkv
+└── Alias.mkv    -> /data/src/raw.mkv
+
+$ back2src --hardlinks -v /work/edition
+mv /work/edition -> /data/src/edition
+  rm /data/src/edition/Alias.mkv
+  mv /data/src/raw.mkv -> /data/src/edition/Alias.mkv
+  rm /data/src/edition/Default.mkv
+  ln /data/src/edition/Alias.mkv -> /data/src/edition/Default.mkv
+
+# 处理后（两个文件共享同一 inode，硬链接数为 2）
+$ ls -li /data/src/edition
+123456 -rw-r--r-- 2  Alias.mkv
+123456 -rw-r--r-- 2  Default.mkv
+```
 
 ## 构建与测试
 

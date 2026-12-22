@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:32+0800\n"
+"POT-Creation-Date: 2026-12-23 02:35+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -41,42 +41,46 @@ msgstr "இந்தத் திட்டம் சிந்தனையற்�
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "சட்டத்தால் அனுமதிக்கப்பட்ட அளவிற்கு எந்த உத்தரவாதமும் இல்லை.\n"
 
-#: src/back2src.py.in:432
+#: src/back2src.py.in:441
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "குறியீட்டு இணைப்புகளைக் கொண்ட அடைவுகளைத் தொகுப்பாகச் செயலாக்கவும்: ஒவ்வொரு அடைவையும் அதன் இணைப்பு இலக்குகளின் பொதுவான மூல அடைவுக்கு நகர்த்தி, இணைப்புகளை நீக்கி, அசல் கோப்புகளை இணைப்புப் பெயரில் அடைவுக்குள் நகர்த்தவும்."
 
-#: src/back2src.py.in:441
+#: src/back2src.py.in:450
 msgid "Directories to process."
 msgstr "செயலாக்க வேண்டிய அடைவுகள்."
 
-#: src/back2src.py.in:447
+#: src/back2src.py.in:456
 msgid "Show what would be done without making any changes."
 msgstr "எந்த மாற்றமும் செய்யாமல் என்ன செய்யப்படும் என்பதைக் காட்டு."
 
-#: src/back2src.py.in:453
+#: src/back2src.py.in:462
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "ஒவ்வொரு இலக்கு அடைவின் துணை அடைவுகளுக்குள் உள்ள குறியீட்டு இணைப்புகளையும் ஸ்கேன் செய்."
 
-#: src/back2src.py.in:459
+#: src/back2src.py.in:468
 msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
 msgstr "-r உடன், ஒவ்வொரு DIR இலிருந்தும் ஒப்பீட்டுப் பாதையை மூல அடைவில் தக்கவைத்து பொருந்தும் துணை அடைவுகளை மீள்நிகழ்வாகச் செயலாக்கி, காலியான பெற்றோர் அடைவுகளை நீக்கவும்."
 
-#: src/back2src.py.in:467
+#: src/back2src.py.in:477
+msgid "Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)."
+msgstr "மூலக் கோப்பு முறைமை ஆதரிக்கும்போது, கடின இணைப்புகளை உருவாக்கி ஒரே மூலக் கோப்பைக் குறிக்கும் பல குறியீட்டு இணைப்புகளை அனுமதி."
+
+#: src/back2src.py.in:484
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "உடைந்த குறியீட்டு இணைப்புகளைப் பிழைகளாகக் கருதாமல் புறக்கணி."
 
-#: src/back2src.py.in:473
+#: src/back2src.py.in:490
 msgid "Prompt before processing each directory."
 msgstr "ஒவ்வொரு அடைவையும் செயலாக்கும் முன் உறுதிப்படுத்தல் கேள்."
 
-#: src/back2src.py.in:480
+#: src/back2src.py.in:497
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "தவிர்க்கப்பட்ட அடைவுகள் மற்றும் கோப்பு நகர்வுகள் உட்பட விரிவான வெளியீட்டை அச்சிடு."
 
-#: src/back2src.py.in:486
+#: src/back2src.py.in:503
 msgid "Suppress non-error output."
 msgstr "பிழையல்லாத வெளியீட்டை அடக்கு."
 
-#: src/back2src.py.in:492
+#: src/back2src.py.in:509
 msgid "Output version information and exit."
 msgstr "பதிப்புத் தகவலைக் காட்டி வெளியேறு."

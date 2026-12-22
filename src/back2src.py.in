@@ -149,6 +149,7 @@ def process_directory(
     recursive: bool = False,
     ignore_broken: bool = False,
     interactive: bool = False,
+    hardlinks: bool = False,
     dest_rel: Optional[Path] = None,
 ) -> ProcessResult:
     """Process a single directory according to back2src rules."""
@@ -222,6 +223,11 @@ def process_directory(
                 f"{raw_dir}: symlink {entry.rel_path} points inside target directory",
             )
         if entry.target_path in seen_targets:
+            if not hardlinks:
+                return ProcessResult(
+                    "error",
+                    f"{raw_dir}: multiple symlinks point to the same source file {entry.target_path} (use --hardlinks to allow)",
+                )
             if entry.target_path.is_dir():
                 return ProcessResult(
                     "error",
@@ -323,6 +329,7 @@ def process_rooted(
     quiet: bool = False,
     ignore_broken: bool = False,
     interactive: bool = False,
+    hardlinks: bool = False,
 ) -> List[ProcessResult]:
     """Recursively process subdirectories under raw_dir, preserving relative paths
     from raw_dir inside each common source directory, and pruning empty parents."""
@@ -367,6 +374,7 @@ def process_rooted(
                 recursive=True,
                 ignore_broken=ignore_broken,
                 interactive=interactive,
+                hardlinks=hardlinks,
                 dest_rel=dest_rel,
             )
             results.append(res)
@@ -395,6 +403,7 @@ def process_rooted(
                 recursive=True,
                 ignore_broken=ignore_broken,
                 interactive=interactive,
+                hardlinks=hardlinks,
             )
             results.append(res)
             return False
@@ -462,6 +471,14 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--hardlinks",
+        action="store_true",
+        help=_(
+            "Allow multiple symlinks pointing to the same source file by creating "
+            "hard links (when supported by the source filesystem)."
+        ),
+    )
+    parser.add_argument(
         "--ignore-broken",
         action="store_true",
         help=_("Ignore broken symlinks instead of treating them as errors."),
@@ -517,6 +534,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 quiet=args.quiet,
                 ignore_broken=args.ignore_broken,
                 interactive=args.interactive,
+                hardlinks=args.hardlinks,
             )
         else:
             results = [
@@ -528,6 +546,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     recursive=args.recursive,
                     ignore_broken=args.ignore_broken,
                     interactive=args.interactive,
+                    hardlinks=args.hardlinks,
                 )
             ]
         for result in results:

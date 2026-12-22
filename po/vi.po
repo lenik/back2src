@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:32+0800\n"
+"POT-Creation-Date: 2026-12-23 02:35+0800\n"
 "Language: vi\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -32,42 +32,46 @@ msgstr "Dự án này bác bỏ giấy phép kiểu MIT thiếu suy nghĩ và gi
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "KHÔNG CÓ BẢO HÀNH nào trong phạm vi pháp luật cho phép.\n"
 
-#: src/back2src.py.in:432
+#: src/back2src.py.in:441
 msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
 msgstr "Xử lý hàng loạt các thư mục chứa liên kết tượng trưng: di chuyển từng thư mục vào thư mục nguồn chung của các đích liên kết, xóa liên kết và di chuyển/đổi tên tệp gốc vào thư mục."
 
-#: src/back2src.py.in:441
+#: src/back2src.py.in:450
 msgid "Directories to process."
 msgstr "Các thư mục cần xử lý."
 
-#: src/back2src.py.in:447
+#: src/back2src.py.in:456
 msgid "Show what would be done without making any changes."
 msgstr "Hiển thị những gì sẽ được thực hiện mà không thay đổi gì."
 
-#: src/back2src.py.in:453
+#: src/back2src.py.in:462
 msgid "Also scan symlinks inside subdirectories of each target directory."
 msgstr "Cũng quét các liên kết tượng trưng bên trong thư mục con của mỗi thư mục đích."
 
-#: src/back2src.py.in:459
+#: src/back2src.py.in:468
 msgid "With -r, recursively process matching subdirectories while preserving their relative path from each DIR inside the source directory, and prune empty parent directories."
 msgstr "Cùng với -r, xử lý đệ quy các thư mục con phù hợp trong khi giữ nguyên đường dẫn tương đối từ mỗi DIR trong thư mục nguồn và dọn các thư mục cha trống."
 
-#: src/back2src.py.in:467
+#: src/back2src.py.in:477
+msgid "Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)."
+msgstr "Cho phép nhiều liên kết tượng trưng trỏ đến cùng một tệp nguồn bằng cách tạo liên kết cứng (khi hệ thống tệp nguồn hỗ trợ)."
+
+#: src/back2src.py.in:484
 msgid "Ignore broken symlinks instead of treating them as errors."
 msgstr "Bỏ qua các liên kết tượng trưng bị hỏng thay vì coi là lỗi."
 
-#: src/back2src.py.in:473
+#: src/back2src.py.in:490
 msgid "Prompt before processing each directory."
 msgstr "Hỏi xác nhận trước khi xử lý từng thư mục."
 
-#: src/back2src.py.in:480
+#: src/back2src.py.in:497
 msgid "Print detailed output, including skipped directories and file moves."
 msgstr "In đầu ra chi tiết, bao gồm các thư mục bị bỏ qua và thao tác di chuyển tệp."
 
-#: src/back2src.py.in:486
+#: src/back2src.py.in:503
 msgid "Suppress non-error output."
 msgstr "Ẩn đầu ra không phải lỗi."
 
-#: src/back2src.py.in:492
+#: src/back2src.py.in:509
 msgid "Output version information and exit."
 msgstr "Hiển thị thông tin phiên bản và thoát."

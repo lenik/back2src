@@ -92,7 +92,8 @@ Supported options:
 
 - `-n`, `--dry-run` - Show what would be done without making any changes
 - `-r`, `--recursive` - Also scan symlinks inside subdirectories of each target directory
-- `--rooted` - With `-r`, recursively process matching subdirectories while preserving their relative path from each `DIR` inside the source directory, and prune empty parent directories (e.g. `back2src --rooted -r work` moves `work/movie-a` into `/data/downloads/work/movie-a`)
+- `--rooted` - With `-r`, recursively process matching subdirectories while preserving their relative path from each `DIR` inside the source directory, and prune empty parent directories
+- `--hardlinks` - Allow multiple symlinks pointing to the same source file by creating hard links (when supported by the source filesystem)
 - `--ignore-broken` - Ignore broken symlinks instead of treating them as errors
 - `-i`, `--interactive` - Prompt before processing each directory
 - `-v`, `--verbose` - Print detailed output, including skipped directories and file moves
@@ -100,7 +101,75 @@ Supported options:
 - `-h`, `--help` - Display help and exit
 - `-V`, `--version` - Output version information and exit
 
-> **Note:** Multiple symlinks pointing to the same source file are allowed when the source filesystem supports hard links (the first symlink receives the moved file, and subsequent symlinks become hard links to it).
+### Example: `--rooted -r` (preserve subtree & prune empty parents)
+
+Before:
+
+```text
+/
+├── data/
+│   ├── downloads/
+│   │   ├── raw_m.mkv
+│   │   └── raw_m.srt
+│   └── tv/
+│       └── ep01.mkv
+└── work/
+    ├── movie-a/
+    │   ├── Movie A.mkv     -> /data/downloads/raw_m.mkv
+    │   └── subs/
+    │       └── Movie A.srt -> /data/downloads/raw_m.srt
+    └── series/
+        └── s01/
+            └── E01.mkv     -> /data/tv/ep01.mkv
+```
+
+Run:
+
+```bash
+back2src --rooted -r work
+```
+
+After (`work/` becomes empty and is pruned automatically):
+
+```text
+/
+└── data/
+    ├── downloads/
+    │   └── work/
+    │       └── movie-a/
+    │           ├── Movie A.mkv
+    │           └── subs/
+    │               └── Movie A.srt
+    └── tv/
+        └── work/
+            └── series/
+                └── s01/
+                    └── E01.mkv
+```
+
+### Example: `--hardlinks` (multiple symlinks to the same file)
+
+By default, multiple symlinks pointing to the same source file are rejected. Pass `--hardlinks` to allow them when the source filesystem supports hard links:
+
+```text
+# Before
+/data/src/raw.mkv
+/work/edition/
+├── Default.mkv  -> /data/src/raw.mkv
+└── Alias.mkv    -> /data/src/raw.mkv
+
+$ back2src --hardlinks -v /work/edition
+mv /work/edition -> /data/src/edition
+  rm /data/src/edition/Alias.mkv
+  mv /data/src/raw.mkv -> /data/src/edition/Alias.mkv
+  rm /data/src/edition/Default.mkv
+  ln /data/src/edition/Alias.mkv -> /data/src/edition/Default.mkv
+
+# After (both entries share the same inode, nlink=2)
+$ ls -li /data/src/edition
+123456 -rw-r--r-- 2  Alias.mkv
+123456 -rw-r--r-- 2  Default.mkv
+```
 
 ## Build and test
 
