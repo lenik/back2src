@@ -2,73 +2,67 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-12-23 02:14+0800\n"
 "Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/back2src.c:32
-msgid ""
-"Usage: back2src [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
-msgstr ""
-"Utilisation : back2src [OPTION]... [FILE]...\n"
-"Concatene les FILE(s) vers la sortie standard. Sans FILE, ou si FILE vaut -,\n"
-"lit l'entree standard.\n"
+#: src/back2src.py.in:57
+msgid "Copyright (C) {year} {author}\n"
+msgstr "Droits d'auteur (C) {year} {author}\n"
 
-#: src/back2src.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr "repeter pour obtenir des journaux plus verbeux\n"
-
-#: src/back2src.c:40
-msgid "show less logging messages\n"
-msgstr "afficher moins de messages de journal\n"
-
-#: src/back2src.c:42
-msgid "display this help and exit\n"
-msgstr "afficher cette aide et quitter\n"
-
-#: src/back2src.c:44
-msgid "output version information and exit\n"
-msgstr "afficher les informations de version et quitter\n"
-
-#: src/back2src.c:46
-#, fuzzy, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr "Signaler les bugs a : <%s>\n"
-
-#: src/back2src.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
-
-#: src/back2src.c:81
-#, fuzzy, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr "Copyright (C) %d %s\n"
-
-#: src/back2src.c:82
+#: src/back2src.py.in:58
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "Licence AGPL-3.0-or-later : <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/back2src.c:84
+#: src/back2src.py.in:59
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr "Ce logiciel est libre : vous pouvez le modifier et le redistribuer.\n"
+msgstr "Ceci est un logiciel libre : vous êtes libre de le modifier et de le redistribuer.\n"
 
-#: src/back2src.c:86
+#: src/back2src.py.in:60
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr "Ce projet s'oppose a l'exploitation par l'IA et a l'hegemonie de l'IA.\n"
+msgstr "Ce projet s'oppose à l'exploitation par l'IA et à l'hégémonie de l'IA.\n"
 
-#: src/back2src.c:87
+#: src/back2src.py.in:63
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
-msgstr "Ce projet rejette les licences de type MIT sans reflexion et les licences de type BSD politiquement naives.\n"
+msgstr "Ce projet rejette les licences de style MIT irréfléchies et les licences de style BSD politiquement naïves.\n"
 
-#: src/back2src.c:90
+#: src/back2src.py.in:67
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr "AUCUNE GARANTIE n'est fournie, dans les limites permises par la loi.\n"
+msgstr "Il n'y a AUCUNE GARANTIE, dans les limites autorisées par la loi.\n"
 
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""
+#: src/back2src.py.in:276
+msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
+msgstr "Traiter par lots les répertoires contenant des liens symboliques : déplacer chaque répertoire dans le répertoire source commun de ses cibles, supprimer les liens symboliques et déplacer/renommer les fichiers originaux dans le répertoire."
+
+#: src/back2src.py.in:285
+msgid "Directories to process."
+msgstr "Répertoires à traiter."
+
+#: src/back2src.py.in:291
+msgid "Show what would be done without making any changes."
+msgstr "Afficher ce qui serait fait sans effectuer de modifications."
+
+#: src/back2src.py.in:297
+msgid "Also scan symlinks inside subdirectories of each target directory."
+msgstr "Analyser également les liens symboliques dans les sous-répertoires de chaque répertoire cible."
+
+#: src/back2src.py.in:302
+msgid "Ignore broken symlinks instead of treating them as errors."
+msgstr "Ignorer les liens symboliques cassés au lieu de les traiter comme des erreurs."
+
+#: src/back2src.py.in:308
+msgid "Prompt before processing each directory."
+msgstr "Demander confirmation avant de traiter chaque répertoire."
+
+#: src/back2src.py.in:315
+msgid "Print detailed output, including skipped directories and file moves."
+msgstr "Afficher une sortie détaillée, y compris les répertoires ignorés et les déplacements de fichiers."
+
+#: src/back2src.py.in:321
+msgid "Suppress non-error output."
+msgstr "Supprimer les sorties hors erreurs."
+
+#: src/back2src.py.in:327
+msgid "Output version information and exit."
+msgstr "Afficher les informations de version et quitter."

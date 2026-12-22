@@ -1,0 +1,74 @@
+= back2src(1)
+Lenik (谢继雷) <back2src@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: Benutzerbefehle
+:mansource: back2src
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Name
+
+back2src - Verzeichnisse mit symbolischen Links in ihr Quellverzeichnis zurückverschieben
+
+== Übersicht
+
+*back2src* [_OPTION_]... _VERZ_...
+
+== Beschreibung
+
+Verarbeitet ein oder mehrere Verzeichnisse mit symbolischen Links stapelweise.
+Für jedes _VERZ_:
+
+1. Durchsucht _VERZ_ nach symbolischen Links (standardmäßig nur oberste Ebene, mit *-r* rekursiv).
+   Enthält _VERZ_ keine symbolischen Links, wird es übersprungen.
+2. Löst jeden symbolischen Link zum realen Zielpfad auf und bestimmt das übergeordnete (Quell-)Verzeichnis.
+   Zeigen Links auf verschiedene Quellverzeichnisse, wird _VERZ_ übersprungen.
+3. Verschiebt _VERZ_ in dieses gemeinsame Quellverzeichnis (sofern es sich nicht bereits darin befindet).
+4. Entfernt jeden symbolischen Link in _VERZ_ und verschiebt die zugehörige Originaldatei aus dem Quellverzeichnis unter dem Linknamen in _VERZ_.
+
+== Optionen
+
+*-n, --dry-run*::
+  Zeigt an, was getan würde, ohne Änderungen am Dateisystem vorzunehmen.
+
+*-r, --recursive*::
+  Durchsucht auch Unterverzeichnisse jedes Zielverzeichnisses nach symbolischen Links.
+
+*--ignore-broken*::
+  Ignoriert defekte symbolische Links, anstatt sie als Fehler zu behandeln.
+
+*-i, --interactive*::
+  Fragt vor der Verarbeitung jedes Verzeichnisses nach Bestätigung.
+
+*-v, --verbose*::
+  Gibt ausführliche Informationen aus, einschließlich übersprungener Verzeichnisse und einzelner Dateiverschiebungen.
+
+*-q, --quiet*::
+  Unterdrückt Nicht-Fehler-Ausgaben.
+
+*-h, --help*::
+  Gibt eine kurze Nutzungsübersicht aus und beendet erfolgreich.
+
+*-V, --version*::
+  Gibt Versions- und Lizenzinformationen aus und beendet erfolgreich.
+
+== Rückgabewert
+
+*0*::
+  Erfolg (einschließlich normal übersprungener Verzeichnisse ohne Links oder mit mehreren Quellverzeichnissen).
+
+*1*::
+  Bei mindestens einem Verzeichnis ist ein Fehler aufgetreten (fehlender Pfad, defekter Link, doppeltes Ziel, Zielkonflikt oder E/A-Fehler).
+
+== Autor
+
+Geschrieben von {project-author} <{project-email}>.
+
+== Urheberrecht
+
+Urheberrecht (C) {project-year}.
+Lizenz AGPL-3.0-or-later.
+Dies ist freie Software: Sie dürfen sie unter den Bedingungen der GNU Affero General Public License frei ändern und weitergeben.
+Es gibt KEINE GARANTIE, soweit gesetzlich zulässig.
+Den vollständigen Lizenztext sowie ergänzende Bestimmungen finden Sie in der Datei LICENSE der Quelldistribution.

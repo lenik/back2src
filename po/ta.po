@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-12-23 02:14+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,65 +16,63 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/back2src.c:32
-msgid ""
-"Usage: back2src [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
-msgstr ""
+#: src/back2src.py.in:57
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "பதிப்புரிமை (C) {year} {author}\n"
 
-#: src/back2src.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr ""
-
-#: src/back2src.c:40
-msgid "show less logging messages\n"
-msgstr ""
-
-#: src/back2src.c:42
-msgid "display this help and exit\n"
-msgstr ""
-
-#: src/back2src.c:44
-msgid "output version information and exit\n"
-msgstr ""
-
-#: src/back2src.c:46
-#, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr ""
-
-#: src/back2src.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
-
-#: src/back2src.c:81
-#, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr ""
-
-#: src/back2src.c:82
+#: src/back2src.py.in:58
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
+msgstr "உரிமம் AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/back2src.c:84
+#: src/back2src.py.in:59
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr ""
+msgstr "இது கட்டற்ற மென்பொருள்: நீங்கள் இதை மாற்றவும் மறுபகிர்வு செய்யவும் சுதந்திரம் உண்டு.\n"
 
-#: src/back2src.c:86
+#: src/back2src.py.in:60
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr ""
+msgstr "இந்தத் திட்டம் AI சுரண்டல் மற்றும் AI மேலாதிக்கத்தை எதிர்க்கிறது.\n"
 
-#: src/back2src.c:87
+#: src/back2src.py.in:63
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
-msgstr ""
+msgstr "இந்தத் திட்டம் சிந்தனையற்ற MIT-பாணி உரிமத்தையும் அரசியல் ரீதியாக அப்பாவி BSD-பாணி உரிமத்தையும் நிராகரிக்கிறது.\n"
 
-#: src/back2src.c:90
+#: src/back2src.py.in:67
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr ""
+msgstr "சட்டத்தால் அனுமதிக்கப்பட்ட அளவிற்கு எந்த உத்தரவாதமும் இல்லை.\n"
 
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""
+#: src/back2src.py.in:276
+msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
+msgstr "குறியீட்டு இணைப்புகளைக் கொண்ட அடைவுகளைத் தொகுப்பாகச் செயலாக்கவும்: ஒவ்வொரு அடைவையும் அதன் இணைப்பு இலக்குகளின் பொதுவான மூல அடைவுக்கு நகர்த்தி, இணைப்புகளை நீக்கி, அசல் கோப்புகளை இணைப்புப் பெயரில் அடைவுக்குள் நகர்த்தவும்."
+
+#: src/back2src.py.in:285
+msgid "Directories to process."
+msgstr "செயலாக்க வேண்டிய அடைவுகள்."
+
+#: src/back2src.py.in:291
+msgid "Show what would be done without making any changes."
+msgstr "எந்த மாற்றமும் செய்யாமல் என்ன செய்யப்படும் என்பதைக் காட்டு."
+
+#: src/back2src.py.in:297
+msgid "Also scan symlinks inside subdirectories of each target directory."
+msgstr "ஒவ்வொரு இலக்கு அடைவின் துணை அடைவுகளுக்குள் உள்ள குறியீட்டு இணைப்புகளையும் ஸ்கேன் செய்."
+
+#: src/back2src.py.in:302
+msgid "Ignore broken symlinks instead of treating them as errors."
+msgstr "உடைந்த குறியீட்டு இணைப்புகளைப் பிழைகளாகக் கருதாமல் புறக்கணி."
+
+#: src/back2src.py.in:308
+msgid "Prompt before processing each directory."
+msgstr "ஒவ்வொரு அடைவையும் செயலாக்கும் முன் உறுதிப்படுத்தல் கேள்."
+
+#: src/back2src.py.in:315
+msgid "Print detailed output, including skipped directories and file moves."
+msgstr "தவிர்க்கப்பட்ட அடைவுகள் மற்றும் கோப்பு நகர்வுகள் உட்பட விரிவான வெளியீட்டை அச்சிடு."
+
+#: src/back2src.py.in:321
+msgid "Suppress non-error output."
+msgstr "பிழையல்லாத வெளியீட்டை அடக்கு."
+
+#: src/back2src.py.in:327
+msgid "Output version information and exit."
+msgstr "பதிப்புத் தகவலைக் காட்டி வெளியேறு."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-12-23 02:14+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,65 +16,63 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/back2src.c:32
-msgid ""
-"Usage: back2src [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
-msgstr ""
+#: src/back2src.py.in:57
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "কপিরাইট (C) {year} {author}\n"
 
-#: src/back2src.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr ""
-
-#: src/back2src.c:40
-msgid "show less logging messages\n"
-msgstr ""
-
-#: src/back2src.c:42
-msgid "display this help and exit\n"
-msgstr ""
-
-#: src/back2src.c:44
-msgid "output version information and exit\n"
-msgstr ""
-
-#: src/back2src.c:46
-#, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr ""
-
-#: src/back2src.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
-
-#: src/back2src.c:81
-#, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr ""
-
-#: src/back2src.c:82
+#: src/back2src.py.in:58
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
+msgstr "লাইসেন্স AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/back2src.c:84
+#: src/back2src.py.in:59
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr ""
+msgstr "এটি মুক্ত সফটওয়্যার: আপনি এটি পরিবর্তন ও পুনর্বিতরণ করতে স্বাধীন।\n"
 
-#: src/back2src.c:86
+#: src/back2src.py.in:60
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr ""
+msgstr "এই প্রকল্পটি AI শোষণ এবং AI আধিপত্যের বিরোধিতা করে।\n"
 
-#: src/back2src.c:87
+#: src/back2src.py.in:63
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
-msgstr ""
+msgstr "এই প্রকল্পটি বিবেকহীন MIT-শৈলীর লাইসেন্সিং এবং রাজনৈতিকভাবে সরল BSD-শৈলীর লাইসেন্সিং প্রত্যাখ্যান করে।\n"
 
-#: src/back2src.c:90
+#: src/back2src.py.in:67
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr ""
+msgstr "আইন দ্বারা অনুমোদিত সীমা পর্যন্ত কোনো ওয়ারেন্টি নেই।\n"
 
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""
+#: src/back2src.py.in:276
+msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
+msgstr "সিমলিংকযুক্ত ডিরেক্টরিগুলো ব্যাচ-প্রসেস করুন: প্রতিটি ডিরেক্টরিকে তার সিমলিংক লক্ষ্যের সাধারণ সোর্স ডিরেক্টরিতে সরান, সিমলিংক মুছে ফেলুন এবং মূল ফাইলগুলোকে সিমলিংকের নামে নামকরণ করে ডিরেক্টরিতে সরান।"
+
+#: src/back2src.py.in:285
+msgid "Directories to process."
+msgstr "প্রসেস করার জন্য ডিরেক্টরি।"
+
+#: src/back2src.py.in:291
+msgid "Show what would be done without making any changes."
+msgstr "কোনো পরিবর্তন না করে কী করা হবে তা দেখান।"
+
+#: src/back2src.py.in:297
+msgid "Also scan symlinks inside subdirectories of each target directory."
+msgstr "প্রতিটি লক্ষ্য ডিরেক্টরির সাবডিরেক্টরির ভেতরের সিমলিংকও স্ক্যান করুন।"
+
+#: src/back2src.py.in:302
+msgid "Ignore broken symlinks instead of treating them as errors."
+msgstr "ভাঙা সিমলিংককে ত্রুটি হিসেবে না ধরে উপেক্ষা করুন।"
+
+#: src/back2src.py.in:308
+msgid "Prompt before processing each directory."
+msgstr "প্রতিটি ডিরেক্টরি প্রসেস করার আগে নিশ্চিতকরণ চান।"
+
+#: src/back2src.py.in:315
+msgid "Print detailed output, including skipped directories and file moves."
+msgstr "এড়িয়ে যাওয়া ডিরেক্টরি ও ফাইল স্থানান্তরসহ বিস্তারিত আউটপুট দেখান।"
+
+#: src/back2src.py.in:321
+msgid "Suppress non-error output."
+msgstr "ত্রুটি ছাড়া অন্যান্য আউটপুট বন্ধ রাখুন।"
+
+#: src/back2src.py.in:327
+msgid "Output version information and exit."
+msgstr "সংস্করণ তথ্য দেখান এবং প্রস্থান করুন।"

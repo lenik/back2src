@@ -2,73 +2,67 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-12-23 02:14+0800\n"
 "Language: zh_CN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/back2src.c:32
-msgid ""
-"Usage: back2src [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
-msgstr ""
-"用法：back2src [选项]... [文件]...\n"
-"将文件内容连接并输出到标准输出。若未提供文件，或文件为 -，\n"
-"则从标准输入读取。\n"
+#: src/back2src.py.in:57
+msgid "Copyright (C) {year} {author}\n"
+msgstr "版权所有 (C) {year} {author}\n"
 
-#: src/back2src.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr "重复使用以输出更多详细日志\n"
-
-#: src/back2src.c:40
-msgid "show less logging messages\n"
-msgstr "显示更少的日志消息\n"
-
-#: src/back2src.c:42
-msgid "display this help and exit\n"
-msgstr "显示此帮助并退出\n"
-
-#: src/back2src.c:44
-msgid "output version information and exit\n"
-msgstr "输出版本信息并退出\n"
-
-#: src/back2src.c:46
-#, fuzzy, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr "报告问题到：<%s>\n"
-
-#: src/back2src.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
-
-#: src/back2src.c:81
-#, fuzzy, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr "版权所有 (C) %d %s\n"
-
-#: src/back2src.c:82
+#: src/back2src.py.in:58
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "许可证 AGPL-3.0-or-later：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/back2src.c:84
+#: src/back2src.py.in:59
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "这是自由软件：你可以自由修改并重新分发。\n"
 
-#: src/back2src.c:86
+#: src/back2src.py.in:60
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "本项目反对 AI 剥削与 AI 霸权。\n"
 
-#: src/back2src.c:87
+#: src/back2src.py.in:63
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "本项目反对无脑 MIT 式许可证和政治愚蠢 BSD 式许可证。\n"
 
-#: src/back2src.c:90
+#: src/back2src.py.in:67
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "在法律允许范围内，不提供任何担保。\n"
 
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""
+#: src/back2src.py.in:276
+msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
+msgstr "批量处理包含符号链接的目录：将每个目录移回其符号链接目标所在的共同原目录，删除符号链接，并将原文件按符号链接名重命名后移入该目录。"
+
+#: src/back2src.py.in:285
+msgid "Directories to process."
+msgstr "要处理的目录。"
+
+#: src/back2src.py.in:291
+msgid "Show what would be done without making any changes."
+msgstr "显示将要执行的操作，但不作任何修改。"
+
+#: src/back2src.py.in:297
+msgid "Also scan symlinks inside subdirectories of each target directory."
+msgstr "同时扫描每个目标目录的子目录中的符号链接。"
+
+#: src/back2src.py.in:302
+msgid "Ignore broken symlinks instead of treating them as errors."
+msgstr "忽略损坏的符号链接，而不是将其视为错误。"
+
+#: src/back2src.py.in:308
+msgid "Prompt before processing each directory."
+msgstr "处理每个目录前提示确认。"
+
+#: src/back2src.py.in:315
+msgid "Print detailed output, including skipped directories and file moves."
+msgstr "输出详细信息，包括跳过的目录和文件移动记录。"
+
+#: src/back2src.py.in:321
+msgid "Suppress non-error output."
+msgstr "抑制非错误输出。"
+
+#: src/back2src.py.in:327
+msgid "Output version information and exit."
+msgstr "输出版本信息并退出。"

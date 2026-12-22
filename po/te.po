@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-12-23 02:14+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,65 +16,63 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/back2src.c:32
-msgid ""
-"Usage: back2src [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
-msgstr ""
+#: src/back2src.py.in:57
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "కాపీరైట్ (C) {year} {author}\n"
 
-#: src/back2src.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr ""
-
-#: src/back2src.c:40
-msgid "show less logging messages\n"
-msgstr ""
-
-#: src/back2src.c:42
-msgid "display this help and exit\n"
-msgstr ""
-
-#: src/back2src.c:44
-msgid "output version information and exit\n"
-msgstr ""
-
-#: src/back2src.c:46
-#, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr ""
-
-#: src/back2src.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
-
-#: src/back2src.c:81
-#, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr ""
-
-#: src/back2src.c:82
+#: src/back2src.py.in:58
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
+msgstr "లైసెన్స్ AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/back2src.c:84
+#: src/back2src.py.in:59
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr ""
+msgstr "ఇది ఉచిత సాఫ్ట్‌వేర్: మీరు దీనిని మార్చడానికి మరియు పునఃపంపిణీ చేయడానికి స్వతంత్రులు.\n"
 
-#: src/back2src.c:86
+#: src/back2src.py.in:60
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr ""
+msgstr "ఈ ప్రాజెక్ట్ AI దోపిడీ మరియు AI ఆధిపత్యాన్ని వ్యతిరేకిస్తుంది.\n"
 
-#: src/back2src.c:87
+#: src/back2src.py.in:63
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
-msgstr ""
+msgstr "ఈ ప్రాజెక్ట్ అనాలోచిత MIT-శైలి లైసెన్సింగ్ మరియు రాజకీయంగా అమాయక BSD-శైలి లైసెన్సింగ్‌ను తిరస్కరిస్తుంది.\n"
 
-#: src/back2src.c:90
+#: src/back2src.py.in:67
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr ""
+msgstr "చట్టం అనుమతించిన మేరకు ఎటువంటి వారంటీ లేదు.\n"
 
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""
+#: src/back2src.py.in:276
+msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
+msgstr "సిమ్‌లింక్‌లు ఉన్న డైరెక్టరీలను బ్యాచ్-ప్రాసెస్ చేయండి: ప్రతి డైరెక్టరీని దాని సిమ్‌లింక్ లక్ష్యాల ఉమ్మడి మూల డైరెక్టరీలోకి తరలించి, సిమ్‌లింక్‌లను తొలగించి, అసలు ఫైళ్లను సిమ్‌లింక్ పేరుతో డైరెక్టరీలోకి తరలించండి."
+
+#: src/back2src.py.in:285
+msgid "Directories to process."
+msgstr "ప్రాసెస్ చేయాల్సిన డైరెక్టరీలు."
+
+#: src/back2src.py.in:291
+msgid "Show what would be done without making any changes."
+msgstr "ఎలాంటి మార్పులు చేయకుండా ఏమి జరుగుతుందో చూపించు."
+
+#: src/back2src.py.in:297
+msgid "Also scan symlinks inside subdirectories of each target directory."
+msgstr "ప్రతి లక్ష్య డైరెక్టరీ యొక్క ఉప-డైరెక్టరీలలోని సిమ్‌లింక్‌లను కూడా స్కాన్ చేయండి."
+
+#: src/back2src.py.in:302
+msgid "Ignore broken symlinks instead of treating them as errors."
+msgstr "విరిగిన సిమ్‌లింక్‌లను లోపాలుగా పరిగణించకుండా విస్మరించండి."
+
+#: src/back2src.py.in:308
+msgid "Prompt before processing each directory."
+msgstr "ప్రతి డైరెక్టరీని ప్రాసెస్ చేసే ముందు అడగండి."
+
+#: src/back2src.py.in:315
+msgid "Print detailed output, including skipped directories and file moves."
+msgstr "దాటవేసిన డైరెక్టరీలు మరియు ఫైల్ మార్పులతో సహా వివరణాత్మక అవుట్‌పుట్‌ను ముద్రించండి."
+
+#: src/back2src.py.in:321
+msgid "Suppress non-error output."
+msgstr "లోపం కాని అవుట్‌పుట్‌ను అణచివేయండి."
+
+#: src/back2src.py.in:327
+msgid "Output version information and exit."
+msgstr "వెర్షన్ సమాచారాన్ని చూపి నిష్క్రమించండి."

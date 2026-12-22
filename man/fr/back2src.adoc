@@ -1,0 +1,74 @@
+= back2src(1)
+Lenik (谢继雷) <back2src@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: Commandes utilisateur
+:mansource: back2src
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Nom
+
+back2src - déplacer les répertoires contenant des liens symboliques dans leur répertoire source
+
+== Synopsis
+
+*back2src* [_OPTION_]... _RÉP_...
+
+== Description
+
+Traite par lots un ou plusieurs répertoires contenant des liens symboliques.
+Pour chaque _RÉP_ :
+
+1. Analyse les liens symboliques dans _RÉP_ (premier niveau par défaut, ou récursivement avec *-r*).
+   Si _RÉP_ ne contient aucun lien symbolique, il est ignoré.
+2. Résout le chemin réel de chaque lien symbolique et détermine son répertoire parent (source).
+   Si les liens pointent vers plusieurs répertoires sources différents, _RÉP_ est ignoré.
+3. Déplace _RÉP_ dans ce répertoire source commun (sauf s'il s'y trouve déjà).
+4. Supprime chaque lien symbolique dans _RÉP_, puis déplace et renomme le fichier original correspondant depuis le répertoire source vers _RÉP_ sous le nom du lien symbolique.
+
+== Options
+
+*-n, --dry-run*::
+  Affiche ce qui serait effectué sans modifier le système de fichiers.
+
+*-r, --recursive*::
+  Analyse également les liens symboliques dans les sous-répertoires de chaque répertoire cible.
+
+*--ignore-broken*::
+  Ignore les liens symboliques cassés au lieu de les traiter comme des erreurs.
+
+*-i, --interactive*::
+  Demande confirmation avant de traiter chaque répertoire.
+
+*-v, --verbose*::
+  Affiche une sortie détaillée, y compris les répertoires ignorés et chaque déplacement de fichier.
+
+*-q, --quiet*::
+  Supprime les sorties hors erreurs.
+
+*-h, --help*::
+  Affiche un résumé d'utilisation et quitte avec succès.
+
+*-V, --version*::
+  Affiche les informations de version et de licence et quitte avec succès.
+
+== Code de retour
+
+*0*::
+  Succès (y compris les répertoires normalement ignorés : aucun lien symbolique ou sources multiples).
+
+*1*::
+  Une erreur s'est produite sur un ou plusieurs répertoires (chemin manquant, lien cassé, cible en double, collision de destination ou erreur d'E/S).
+
+== Auteur
+
+Écrit par {project-author} <{project-email}>.
+
+== Droits d'auteur
+
+Droits d'auteur (C) {project-year}.
+Licence AGPL-3.0-or-later.
+Ceci est un logiciel libre : vous êtes libre de le modifier et de le redistribuer selon les termes de la licence GNU Affero General Public License.
+Il n'y a AUCUNE GARANTIE, dans les limites autorisées par la loi.
+Voir le fichier LICENSE dans la distribution source pour le texte complet et les clauses supplémentaires.

@@ -2,73 +2,67 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-12-23 02:14+0800\n"
 "Language: th\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/back2src.c:32
-msgid ""
-"Usage: back2src [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
-msgstr ""
-"การใช้งาน: back2src [OPTION]... [FILE]...\n"
-"ต่อเนื้อหาของ FILE ไปยังเอาต์พุตมาตรฐาน หากไม่มี FILE หรือ FILE เป็น -,\n"
-"จะอ่านจากอินพุตมาตรฐาน\n"
+#: src/back2src.py.in:57
+msgid "Copyright (C) {year} {author}\n"
+msgstr "ลิขสิทธิ์ (C) {year} {author}\n"
 
-#: src/back2src.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr "ใส่ซ้ำเพื่อแสดงบันทึกแบบละเอียดมากขึ้น\n"
-
-#: src/back2src.c:40
-msgid "show less logging messages\n"
-msgstr "แสดงข้อความบันทึกให้น้อยลง\n"
-
-#: src/back2src.c:42
-msgid "display this help and exit\n"
-msgstr "แสดงความช่วยเหลือนี้และออก\n"
-
-#: src/back2src.c:44
-msgid "output version information and exit\n"
-msgstr "แสดงข้อมูลเวอร์ชันและออก\n"
-
-#: src/back2src.c:46
-#, fuzzy, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr "รายงานบั๊กไปที่: <%s>\n"
-
-#: src/back2src.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
-
-#: src/back2src.c:81
-#, fuzzy, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr "ลิขสิทธิ์ (C) %d %s\n"
-
-#: src/back2src.c:82
+#: src/back2src.py.in:58
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "สัญญาอนุญาต AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/back2src.c:84
+#: src/back2src.py.in:59
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr "นี่คือซอฟต์แวร์เสรี คุณมีสิทธิ์แก้ไขและแจกจ่ายต่อได้\n"
+msgstr "นี่คือซอฟต์แวร์เสรี: คุณมีอิสระในการแก้ไขและแจกจ่ายต่อได้\n"
 
-#: src/back2src.c:86
+#: src/back2src.py.in:60
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr "โครงการนี้คัดค้านการเอาเปรียบด้วย AI และอำนาจนำของ AI\n"
+msgstr "โครงการนี้ต่อต้านการเอารัดเอาเปรียบและการครอบงำโดย AI\n"
 
-#: src/back2src.c:87
+#: src/back2src.py.in:63
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
-msgstr "โครงการนี้ปฏิเสธใบอนุญาตแบบ MIT ที่ไร้วิจารณญาณ และใบอนุญาตแบบ BSD ที่โง่เขลาทางการเมือง\n"
+msgstr "โครงการนี้ปฏิเสธสัญญาอนุญาตแบบ MIT ที่ไร้ความคิดและแบบ BSD ที่ไร้เดียงสาทางการเมือง\n"
 
-#: src/back2src.c:90
+#: src/back2src.py.in:67
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr "ไม่มีการรับประกันใด ๆ ตามขอบเขตที่กฎหมายอนุญาต\n"
+msgstr "ไม่มีการรับประกันใด ๆ ภายในขอบเขตที่กฎหมายอนุญาต\n"
 
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""
+#: src/back2src.py.in:276
+msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
+msgstr "ประมวลผลไดเรกทอรีที่มีซิมลิงก์แบบกลุ่ม: ย้ายแต่ละไดเรกทอรีไปยังไดเรกทอรีต้นทางร่วมของเป้าหมายลิงก์ ลบซิมลิงก์ และย้ายพร้อมเปลี่ยนชื่อไฟล์ต้นฉบับเข้ามาในไดเรกทอรี"
+
+#: src/back2src.py.in:285
+msgid "Directories to process."
+msgstr "ไดเรกทอรีที่ต้องการประมวลผล"
+
+#: src/back2src.py.in:291
+msgid "Show what would be done without making any changes."
+msgstr "แสดงสิ่งที่จะทำโดยไม่ทำการเปลี่ยนแปลงใด ๆ"
+
+#: src/back2src.py.in:297
+msgid "Also scan symlinks inside subdirectories of each target directory."
+msgstr "สแกนซิมลิงก์ภายในไดเรกทอรีย่อยของแต่ละไดเรกทอรีเป้าหมายด้วย"
+
+#: src/back2src.py.in:302
+msgid "Ignore broken symlinks instead of treating them as errors."
+msgstr "ละเว้นซิมลิงก์ที่เสียแทนที่จะถือว่าเป็นข้อผิดพลาด"
+
+#: src/back2src.py.in:308
+msgid "Prompt before processing each directory."
+msgstr "ถามยืนยันก่อนประมวลผลแต่ละไดเรกทอรี"
+
+#: src/back2src.py.in:315
+msgid "Print detailed output, including skipped directories and file moves."
+msgstr "แสดงผลลัพธ์อย่างละเอียด รวมถึงไดเรกทอรีที่ข้ามและการย้ายไฟล์"
+
+#: src/back2src.py.in:321
+msgid "Suppress non-error output."
+msgstr "ซ่อนผลลัพธ์ที่ไม่ใช่ข้อผิดพลาด"
+
+#: src/back2src.py.in:327
+msgid "Output version information and exit."
+msgstr "แสดงข้อมูลเวอร์ชันและออก"

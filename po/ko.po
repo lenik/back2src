@@ -2,73 +2,67 @@ msgid ""
 msgstr ""
 "Project-Id-Version: back2src\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-12-23 02:14+0800\n"
 "Language: ko\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/back2src.c:32
-msgid ""
-"Usage: back2src [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
-msgstr ""
-"사용법: back2src [OPTION]... [FILE]...\n"
-"FILE 내용을 이어서 표준 출력으로 보냅니다. FILE이 없거나 FILE이 - 이면,\n"
-"표준 입력을 읽습니다.\n"
+#: src/back2src.py.in:57
+msgid "Copyright (C) {year} {author}\n"
+msgstr "저작권 (C) {year} {author}\n"
 
-#: src/back2src.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr "더 자세한 로그를 보려면 반복 지정\n"
-
-#: src/back2src.c:40
-msgid "show less logging messages\n"
-msgstr "로그 메시지를 더 적게 표시\n"
-
-#: src/back2src.c:42
-msgid "display this help and exit\n"
-msgstr "도움말을 표시하고 종료\n"
-
-#: src/back2src.c:44
-msgid "output version information and exit\n"
-msgstr "버전 정보를 표시하고 종료\n"
-
-#: src/back2src.c:46
-#, fuzzy, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr "버그 제보: <%s>\n"
-
-#: src/back2src.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
-
-#: src/back2src.c:81
-#, fuzzy, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr "저작권 (C) %d %s\n"
-
-#: src/back2src.c:82
+#: src/back2src.py.in:58
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "라이선스 AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/back2src.c:84
+#: src/back2src.py.in:59
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr "이것은 자유 소프트웨어이며 자유롭게 수정 및 재배포할 수 있습니다.\n"
+msgstr "이 프로그램은 자유 소프트웨어입니다: 자유롭게 수정하고 재배포할 수 있습니다.\n"
 
-#: src/back2src.c:86
+#: src/back2src.py.in:60
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "이 프로젝트는 AI 착취와 AI 패권에 반대합니다.\n"
 
-#: src/back2src.c:87
+#: src/back2src.py.in:63
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
-msgstr "이 프로젝트는 무비판적 MIT식 라이선스와 정치적으로 어리석은 BSD식 라이선스를 거부합니다.\n"
+msgstr "이 프로젝트는 무분별한 MIT 스타일 라이선스와 정치적으로 순진한 BSD 스타일 라이선스를 거부합니다.\n"
 
-#: src/back2src.c:90
+#: src/back2src.py.in:67
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr "법이 허용하는 한 어떠한 보증도 없습니다.\n"
+msgstr "법률이 허용하는 범위 내에서 어떠한 보증도 제공하지 않습니다.\n"
 
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""
+#: src/back2src.py.in:276
+msgid "Batch-process directories containing symlinks: move each directory into the common source directory of its symlink targets, remove the symlinks, and move+rename the original files into the directory."
+msgstr "심볼릭 링크가 포함된 디렉터리를 일괄 처리합니다: 각 디렉터리를 링크 대상의 공통 원본 디렉터리로 이동하고, 심볼릭 링크를 삭제한 뒤 원본 파일을 링크 이름으로 바꾸어 디렉터리 안으로 이동합니다."
+
+#: src/back2src.py.in:285
+msgid "Directories to process."
+msgstr "처리할 디렉터리입니다."
+
+#: src/back2src.py.in:291
+msgid "Show what would be done without making any changes."
+msgstr "변경 사항을 적용하지 않고 수행될 작업을 표시합니다."
+
+#: src/back2src.py.in:297
+msgid "Also scan symlinks inside subdirectories of each target directory."
+msgstr "각 대상 디렉터리의 하위 디렉터리 안에 있는 심볼릭 링크도 스캔합니다."
+
+#: src/back2src.py.in:302
+msgid "Ignore broken symlinks instead of treating them as errors."
+msgstr "깨진 심볼릭 링크를 오류로 처리하지 않고 무시합니다."
+
+#: src/back2src.py.in:308
+msgid "Prompt before processing each directory."
+msgstr "각 디렉터리를 처리하기 전에 확인을 요청합니다."
+
+#: src/back2src.py.in:315
+msgid "Print detailed output, including skipped directories and file moves."
+msgstr "건너뛴 디렉터리와 파일 이동을 포함하여 자세한 출력을 표시합니다."
+
+#: src/back2src.py.in:321
+msgid "Suppress non-error output."
+msgstr "오류가 아닌 출력을 억제합니다."
+
+#: src/back2src.py.in:327
+msgid "Output version information and exit."
+msgstr "버전 정보를 출력하고 종료합니다."

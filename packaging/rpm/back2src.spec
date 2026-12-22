@@ -14,7 +14,7 @@ Summary:        Move symlink-bearing directories back into their source director
 License:        AGPL-3.0-or-later
 BuildArch:      noarch
 URL:            https://github.com/lenik/back2src
-Packager:       Lenik <back2src@bodz.net>
+Packager:       Lenik (谢继雷) <back2src@bodz.net>
 Source0:        %{name}-%{srcversion}.tar.xz
 
 BuildRequires:  meson
@@ -52,6 +52,7 @@ meson install -C build --destdir=%{buildroot}
 %{_bindir}/back2src
 %{_datadir}/bash-completion/completions/back2src
 %{_mandir}/man1/back2src.1*
+%{_mandir}/*/man1/back2src.1*
 %{_datadir}/locale/*/LC_MESSAGES/back2src.mo
 %{_datadir}/doc/back2src/
 %changelog

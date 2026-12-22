@@ -1,7 +1,7 @@
 Source: back2src
 Section: utils
 Priority: optional
-Maintainer: Lenik <back2src@bodz.net>
+Maintainer: Lenik (谢继雷) <back2src@bodz.net>
 Build-Depends: debhelper-compat (= 13), meson, ninja-build, python3, gettext, asciidoctor
 Standards-Version: 4.6.0
 Homepage: https://github.com/lenik/back2src

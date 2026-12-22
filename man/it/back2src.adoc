@@ -1,0 +1,74 @@
+= back2src(1)
+Lenik (谢继雷) <back2src@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: Comandi utente
+:mansource: back2src
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Nome
+
+back2src - sposta le directory con collegamenti simbolici nella loro directory sorgente
+
+== Sinossi
+
+*back2src* [_OPZIONE_]... _DIR_...
+
+== Descrizione
+
+Elabora in batch una o più directory contenenti collegamenti simbolici.
+Per ogni _DIR_:
+
+1. Scansiona i collegamenti simbolici in _DIR_ (solo primo livello per impostazione predefinita, oppure ricorsivamente con *-r*).
+   Se _DIR_ non contiene collegamenti simbolici, viene saltata.
+2. Risolve il percorso reale di ciascun collegamento simbolico e ne determina la directory padre (sorgente).
+   Se i collegamenti puntano a directory sorgenti diverse, _DIR_ viene saltata.
+3. Sposta _DIR_ in quella directory sorgente comune (a meno che _DIR_ non vi sia già contenuta).
+4. Rimuove ogni collegamento simbolico in _DIR_ e sposta/rinomina il corrispondente file originale dalla directory sorgente in _DIR_ con il nome del collegamento simbolico.
+
+== Opzioni
+
+*-n, --dry-run*::
+  Mostra cosa verrebbe fatto senza apportare modifiche al filesystem.
+
+*-r, --recursive*::
+  Scansiona anche i collegamenti simbolici nelle sottodirectory di ogni directory di destinazione.
+
+*--ignore-broken*::
+  Ignora i collegamenti simbolici interrotti invece di trattarli come errori.
+
+*-i, --interactive*::
+  Chiede conferma prima di elaborare ogni directory.
+
+*-v, --verbose*::
+  Stampa un output dettagliato, incluse le directory saltate e i singoli spostamenti di file.
+
+*-q, --quiet*::
+  Sopprime l'output non di errore.
+
+*-h, --help*::
+  Stampa un riepilogo dell'utilizzo ed esce con successo.
+
+*-V, --version*::
+  Stampa le informazioni sulla versione e sulla licenza ed esce con successo.
+
+== Stato di uscita
+
+*0*::
+  Successo (inclusi i normali casi saltati come directory prive di collegamenti o con più sorgenti).
+
+*1*::
+  Si è verificato un errore in una o più directory (percorso mancante, collegamento interrotto, destinazione duplicata, collisione o errore di I/O).
+
+== Autore
+
+Scritto da {project-author} <{project-email}>.
+
+== Diritti d'autore
+
+Diritti d'autore (C) {project-year}.
+Licenza AGPL-3.0-or-later.
+Questo è software libero: sei libero di modificarlo e ridistribuirlo secondo i termini della GNU Affero General Public License.
+NON vi è ALCUNA GARANZIA, nella misura consentita dalla legge.
+Consulta il file LICENSE nella distribuzione sorgente per il testo completo e i termini supplementari.

@@ -104,6 +104,34 @@ custom_target(
     install_dir: mandir / 'man1',
 )
 
+foreach man_lang : ['ar', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'zh_CN']
+    custom_target(
+        'back2src-man-' + man_lang,
+        input: 'man' / man_lang / 'back2src.adoc',
+        output: 'back2src.' + man_lang + '.1',
+        command: [
+            asciidoctor,
+            '-b', 'manpage',
+            '-a', 'project-version=' + meson.project_version(),
+            '-a', 'project-year=@0@'.format(project_year),
+            '-a', 'project-author=' + project_author,
+            '-a', 'project-email=' + project_email,
+            '-o', '@OUTPUT@',
+            '@INPUT@',
+        ],
+        build_by_default: true,
+        install: false,
+    )
+endforeach
+
+meson.add_install_script(
+    find_program('sh'),
+    '-c',
+    'build="$0"; mandir="$1"; base="${MESON_INSTALL_DESTDIR_PREFIX:-${DESTDIR:-}${MESON_INSTALL_PREFIX:-}}"; for lang in ar de es fr it ja ko zh_CN; do src="$build/back2src.$lang.1"; [ -f "$src" ] || continue; dest="$base/$mandir/$lang/man1/back2src.1"; mkdir -p "$(dirname "$dest")"; install -m644 "$src" "$dest"; done',
+    meson.project_build_root(),
+    get_option('mandir'),
+)
+
 test(
     'python-unit',
     py,

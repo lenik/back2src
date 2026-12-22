@@ -1,0 +1,74 @@
+= back2src(1)
+Lenik (谢继雷) <back2src@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: Órdenes de usuario
+:mansource: back2src
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Nombre
+
+back2src - mover directorios con enlaces simbólicos de vuelta a su directorio de origen
+
+== Sinopsis
+
+*back2src* [_OPCIÓN_]... _DIR_...
+
+== Descripción
+
+Procesa por lotes uno o más directorios que contienen enlaces simbólicos.
+Para cada _DIR_:
+
+1. Escanea los enlaces simbólicos en _DIR_ (solo el nivel superior por defecto, o recursivamente con *-r*).
+   Si _DIR_ no contiene enlaces simbólicos, se omite.
+2. Resuelve la ruta real de cada enlace simbólico y determina su directorio padre (de origen).
+   Si los enlaces apuntan a directorios de origen distintos, _DIR_ se omite.
+3. Mueve _DIR_ a ese directorio de origen común (salvo que _DIR_ ya esté dentro de él).
+4. Elimina cada enlace simbólico en _DIR_ y mueve/renombra el archivo original correspondiente desde el directorio de origen hacia _DIR_ con el nombre del enlace simbólico.
+
+== Opciones
+
+*-n, --dry-run*::
+  Muestra lo que se haría sin realizar cambios en el sistema de archivos.
+
+*-r, --recursive*::
+  Escanea también los enlaces simbólicos dentro de los subdirectorios de cada directorio objetivo.
+
+*--ignore-broken*::
+  Ignora los enlaces simbólicos rotos en lugar de tratarlos como errores.
+
+*-i, --interactive*::
+  Pide confirmación antes de procesar cada directorio.
+
+*-v, --verbose*::
+  Imprime salida detallada, incluidos los directorios omitidos y los movimientos individuales de archivos.
+
+*-q, --quiet*::
+  Suprime la salida que no sea de error.
+
+*-h, --help*::
+  Muestra un resumen de uso y sale con éxito.
+
+*-V, --version*::
+  Muestra la información de versión y licencia y sale con éxito.
+
+== Estado de salida
+
+*0*::
+  Éxito (incluyendo omisiones normales como directorios sin enlaces simbólicos o con múltiples orígenes).
+
+*1*::
+  Ocurrió un error en uno o más directorios (ruta inexistente, enlace roto, destino duplicado, colisión de destino o error de E/S).
+
+== Autor
+
+Escrito por {project-author} <{project-email}>.
+
+== Derechos de autor
+
+Derechos de autor (C) {project-year}.
+Licencia AGPL-3.0-or-later.
+Esto es software libre: eres libre de modificarlo y redistribuirlo bajo los términos de la GNU Affero General Public License.
+NO hay NINGUNA GARANTÍA, en la medida permitida por la ley.
+Consulta el archivo LICENSE en la distribución fuente para el texto completo y los términos suplementarios.
