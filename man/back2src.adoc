@@ -49,7 +49,9 @@ For each _DIR_:
 
 *-s, --pin-size* _SIZE_::
   Pin and skip a directory if it contains a regular (non-symlink) file whose
-  size is at least _SIZE_ (default: *1G*; *0* disables pinning).
+  size is at least _SIZE_ (default: *1G*; *0* disables pinning). In recursive
+  mode (*-r* / *--rooted*), pinning applies per scanned directory without
+  blocking unpinned subdirectories.
 
 *--ignore-broken*::
   Ignore broken symbolic links instead of treating them as errors.

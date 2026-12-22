@@ -35,6 +35,15 @@ Für jedes _VERZ_:
 *-r, --recursive*::
   Durchsucht auch Unterverzeichnisse jedes Zielverzeichnisses nach symbolischen Links.
 
+*--rooted*::
+  Verarbeitet mit *-r* passende Unterverzeichnisse rekursiv, behält dabei den relativen Pfad ab jedem _VERZ_ im Quellverzeichnis bei und entfernt leere Elternverzeichnisse.
+
+*--hardlinks*::
+  Erlaubt mehrere symbolische Links auf dieselbe Quelldatei durch Erstellen von Hardlinks (sofern das Quelldateisystem dies unterstützt).
+
+*-s, --pin-size* _SIZE_::
+  Heftet ein Verzeichnis an und überspringt es, wenn es eine reguläre (Nicht-Symlink-)Datei mit Größe mindestens _SIZE_ enthält (Standard: *1G*; *0* deaktiviert dies). Im rekursiven Modus gilt dies pro gescanntem Verzeichnis, ohne Unterverzeichnisse zu blockieren.
+
 *--ignore-broken*::
   Ignoriert defekte symbolische Links, anstatt sie als Fehler zu behandeln.
 

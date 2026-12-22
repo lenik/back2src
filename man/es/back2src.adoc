@@ -35,6 +35,15 @@ Para cada _DIR_:
 *-r, --recursive*::
   Escanea también los enlaces simbólicos dentro de los subdirectorios de cada directorio objetivo.
 
+*--rooted*::
+  Con *-r*, procesa recursivamente los subdirectorios coincidentes conservando su ruta relativa desde cada _DIR_ dentro del directorio de origen y elimina los directorios padres vacíos.
+
+*--hardlinks*::
+  Permite múltiples enlaces simbólicos que apunten al mismo archivo de origen creando enlaces duros (cuando el sistema de archivos de origen lo admita).
+
+*-s, --pin-size* _SIZE_::
+  Fija y omite un directorio si contiene un archivo regular (no enlace simbólico) de tamaño al menos _SIZE_ (predeterminado: *1G*; *0* desactiva). En modo recursivo se aplica a cada directorio escaneado sin bloquear subdirectorios no fijados.
+
 *--ignore-broken*::
   Ignora los enlaces simbólicos rotos en lugar de tratarlos como errores.
 

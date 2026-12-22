@@ -35,6 +35,15 @@ Per ogni _DIR_:
 *-r, --recursive*::
   Scansiona anche i collegamenti simbolici nelle sottodirectory di ogni directory di destinazione.
 
+*--rooted*::
+  Con *-r*, elabora ricorsivamente le sottodirectory corrispondenti preservando il percorso relativo da ciascuna _DIR_ nella directory sorgente ed elimina le directory padre vuote.
+
+*--hardlinks*::
+  Consente più collegamenti simbolici allo stesso file sorgente creando collegamenti fisici (se supportato dal filesystem sorgente).
+
+*-s, --pin-size* _SIZE_::
+  Fissa e salta una directory se contiene un file regolare (non collegamento simbolico) di dimensione almeno _SIZE_ (predefinito: *1G*; *0* disabilita). In modalità ricorsiva si applica a ciascuna directory scansionata senza bloccare le sottodirectory non fissate.
+
 *--ignore-broken*::
   Ignora i collegamenti simbolici interrotti invece di trattarli come errori.
 

@@ -35,6 +35,15 @@ Pour chaque _RÉP_ :
 *-r, --recursive*::
   Analyse également les liens symboliques dans les sous-répertoires de chaque répertoire cible.
 
+*--rooted*::
+  Avec *-r*, traite récursivement les sous-répertoires correspondants en conservant leur chemin relatif depuis chaque _RÉP_ dans le répertoire source, puis supprime les répertoires parents vides.
+
+*--hardlinks*::
+  Autorise plusieurs liens symboliques pointant vers le même fichier source en créant des liens matériels (si le système de fichiers source le prend en charge).
+
+*-s, --pin-size* _SIZE_::
+  Épingle et ignore un répertoire s'il contient un fichier ordinaire (hors lien symbolique) de taille au moins _SIZE_ (par défaut : *1G* ; *0* désactive). En mode récursif, l'épinglage s'applique à chaque répertoire parcouru sans bloquer ses sous-répertoires non épinglés.
+
 *--ignore-broken*::
   Ignore les liens symboliques cassés au lieu de les traiter comme des erreurs.
 

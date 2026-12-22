@@ -277,6 +277,30 @@ class Back2SrcTests(unittest.TestCase):
         # root_big.iso stayed in work
         self.assertTrue((work / "root_big.iso").is_file())
 
+    def test_recursive_non_rooted_descends_past_pinned_parent(self) -> None:
+        dl = self.root / "data" / "downloads"
+        dl.mkdir(parents=True)
+        (dl / "raw_a.mkv").write_text("movie-a")
+        (dl / "raw_sub.mkv").write_text("nested-movie")
+
+        work = self.root / "work"
+        (work / "movie-a").mkdir(parents=True)
+        (work / "movie-a" / "A.mkv").symlink_to(dl / "raw_a.mkv")
+        # Pinned directory containing an unpinned child directory
+        (work / "pinned" / "child").mkdir(parents=True)
+        (work / "pinned" / "huge.bin").write_bytes(b"p" * 1024)
+        (work / "pinned" / "child" / "C.mkv").symlink_to(dl / "raw_sub.mkv")
+
+        rc = back2src.main(["-r", "-s", "1K", str(work)])
+        self.assertEqual(rc, 0)
+
+        # Non-rooted: moved flat into dl/<name>
+        self.assertEqual((dl / "movie-a" / "A.mkv").read_text(), "movie-a")
+        self.assertEqual((dl / "child" / "C.mkv").read_text(), "nested-movie")
+        # Pinned dir remains with its huge file
+        self.assertTrue((work / "pinned" / "huge.bin").is_file())
+        self.assertFalse((work / "pinned" / "child").exists())
+
     def test_destination_collision_rejected(self) -> None:
         src = self.root / "src"
         src.mkdir()

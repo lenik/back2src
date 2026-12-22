@@ -172,6 +172,47 @@ $ ls -li /data/src/edition
 123456 -rw-r--r-- 2  Default.mkv
 ```
 
+### 示例：`-s` / `--pin-size`（固定包含大文件的目录）
+
+默认阈值 `-s 1G` 下，凡是包含大小 `>= 1G` 的普通（非符号链接）文件的目录会被**固定（pinned）**并跳过。在递归模式（`-r` / `--rooted -r`）下，固定按实际扫描到的各个目录单独判定——起始目录或某个子目录被固定，**不会**阻断其他未固定的子目录：
+
+```text
+# 处理前
+/data/downloads/
+├── raw_a.mkv  (3.5 GB)
+└── raw_b.srt  (42 KB)
+
+/work/
+├── archive.iso  (2.0 GB 普通文件 -> 仅固定 /work 本身，继续扫描子目录)
+├── movie-a/
+│   └── Movie A.mkv -> /data/downloads/raw_a.mkv   (符号链接 -> 不触发固定)
+└── movie-b/
+    ├── Movie B.mkv  (4.2 GB 普通文件 -> 被固定，跳过！)
+    └── Movie B.srt -> /data/downloads/raw_b.srt
+
+$ back2src --rooted -r -v /work
+skip: /work: pinned (file archive.iso is ... >= 1073741824)
+mv /work/movie-a -> /data/downloads/work/movie-a
+  rm /data/downloads/work/movie-a/Movie A.mkv
+  mv /data/downloads/raw_a.mkv -> /data/downloads/work/movie-a/Movie A.mkv
+skip: /work/movie-b: pinned (file Movie B.mkv is ... >= 1073741824)
+
+# 处理后
+/data/downloads/
+├── work/
+│   └── movie-a/
+│       └── Movie A.mkv        # <-- 未固定的子目录正常移回
+└── raw_b.srt                  # <-- 因 movie-b 被固定而保持不动
+
+/work/
+├── archive.iso                # <-- 保持不动
+└── movie-b/                   # <-- 被固定并跳过
+    ├── Movie B.mkv
+    └── Movie B.srt -> /data/downloads/raw_b.srt
+```
+
+传入 `-s 0`（`--pin-size 0`）可完全禁用文件大小固定。
+
 ## 构建与测试
 
 ### 构建依赖（Debian 示例）

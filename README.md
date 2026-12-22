@@ -172,6 +172,47 @@ $ ls -li /data/src/edition
 123456 -rw-r--r-- 2  Default.mkv
 ```
 
+### Example: `-s` / `--pin-size` (pin directories containing large regular files)
+
+By default (`-s 1G`), any directory containing a regular (non-symlink) file `>= 1G` is **pinned** and skipped. In recursive mode (`-r` / `--rooted -r`), pinning applies to each scanned directory individually — a pinned directory (or large file in the root argument) does **not** block unpinned subdirectories:
+
+```text
+# Before
+/data/downloads/
+├── raw_a.mkv  (3.5 GB)
+└── raw_b.srt  (42 KB)
+
+/work/
+├── archive.iso  (2.0 GB real file -> pins /work itself, not its children)
+├── movie-a/
+│   └── Movie A.mkv -> /data/downloads/raw_a.mkv   (symlink -> NOT pinned)
+└── movie-b/
+    ├── Movie B.mkv  (4.2 GB real file -> PINNED!)
+    └── Movie B.srt -> /data/downloads/raw_b.srt
+
+$ back2src --rooted -r -v /work
+skip: /work: pinned (file archive.iso is ... >= 1073741824)
+mv /work/movie-a -> /data/downloads/work/movie-a
+  rm /data/downloads/work/movie-a/Movie A.mkv
+  mv /data/downloads/raw_a.mkv -> /data/downloads/work/movie-a/Movie A.mkv
+skip: /work/movie-b: pinned (file Movie B.mkv is ... >= 1073741824)
+
+# After
+/data/downloads/
+├── work/
+│   └── movie-a/
+│       └── Movie A.mkv        # <-- Unpinned subdir moved normally
+└── raw_b.srt                  # <-- Untouched because movie-b was pinned
+
+/work/
+├── archive.iso                # <-- Untouched
+└── movie-b/                   # <-- Pinned & skipped
+    ├── Movie B.mkv
+    └── Movie B.srt -> /data/downloads/raw_b.srt
+```
+
+Pass `-s 0` (`--pin-size 0`) to disable pinning completely.
+
 ## Build and test
 
 ### Build dependencies (Debian example)
