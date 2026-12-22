@@ -70,16 +70,6 @@ back2src_exe = custom_target(
     install_dir: bindir,
 )
 
-commons_mod = custom_target(
-    'commons',
-    input: 'src/commons.py',
-    output: 'commons.py',
-    command: ['cp', '@INPUT@', '@OUTPUT@'],
-    build_by_default: true,
-    install: true,
-    install_dir: bindir,
-)
-
 install_data(
     'back2src.bash',
     install_dir: datadir / 'bash-completion' / 'completions',

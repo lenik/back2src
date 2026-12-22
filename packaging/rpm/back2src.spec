@@ -50,7 +50,6 @@ meson install -C build --destdir=%{buildroot}
 
 %files
 %{_bindir}/back2src
-%{_bindir}/commons.py
 %{_datadir}/bash-completion/completions/back2src
 %{_mandir}/man1/back2src.1*
 %{_datadir}/locale/*/LC_MESSAGES/back2src.mo

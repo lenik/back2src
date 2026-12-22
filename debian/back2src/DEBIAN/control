@@ -1,0 +1,14 @@
+Package: back2src
+Version: 0.0.1
+Architecture: all
+Maintainer: Lenik <back2src@bodz.net>
+Installed-Size: 195
+Depends: python3
+Section: utils
+Priority: optional
+Homepage: https://github.com/lenik/back2src
+Description: Move symlink-bearing directories back into their source directory
+ back2src batch-processes directories containing symbolic links: when all
+ symlinks in a directory point to targets in the same source directory, it
+ moves the directory into that source directory, removes the symlinks, and
+ moves/renames the original files into the directory under the symlink names.

@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Lenik <back2src@bodz.net>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+"""back2src - Move directories containing symlinks back to their source directory
+and replace the symlinks with the original files (renamed to the symlink names).
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import List, Optional, Sequence, TextIO, Tuple
+
+from commons import init_i18n
+
+__version__ = "0.0.1"
+
+
+@dataclass
+class SymlinkEntry:
+    """A symlink discovered inside a target directory."""
+
+    rel_path: Path  # Path relative to the target directory
+    link_path: Path  # Current absolute path of the symlink
+    target_path: Path  # Resolved realpath of the original file/dir
+    target_dir: Path  # Parent directory of target_path (the source dir)
+
+
+@dataclass
+class ProcessResult:
+    """Outcome of processing a single directory."""
+
+    status: str  # "processed", "skipped", "error"
+    message: str
+
+
+def version(out: TextIO) -> None:
+    out.write(f"back2src {__version__}\n")
+    out.write(_("Copyright (C) {year} {author}\n").format(year=2026, author="Lenik"))
+    out.write(_("License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"))
+    out.write(_("This is free software: you are free to change and redistribute it.\n"))
+    out.write(_("This project opposes AI exploitation and AI hegemony.\n"))
+    out.write(
+        _(
+            "This project rejects mindless MIT-style licensing and politically naive "
+            "BSD-style licensing.\n"
+        )
+    )
+    out.write(_("There is NO WARRANTY, to the extent permitted by law.\n"))
+
+
+def scan_symlinks(
+    dir_path: Path,
+    *,
+    recursive: bool = False,
+    ignore_broken: bool = False,
+) -> Tuple[List[SymlinkEntry], List[Path]]:
+    """Scan dir_path for symlinks.
+
+    Returns (valid_entries, broken_links).
+    """
+    valid: List[SymlinkEntry] = []
+    broken: List[Path] = []
+
+    def _visit(current: Path) -> None:
+        with os.scandir(current) as it:
+            entries = sorted(it, key=lambda e: e.name)
+        for entry in entries:
+            entry_path = Path(entry.path)
+            if entry.is_symlink():
+                if not os.path.exists(entry_path):
+                    if not ignore_broken:
+                        broken.append(entry_path)
+                    continue
+                target_path = Path(os.path.realpath(entry_path))
+                rel_path = entry_path.relative_to(dir_path)
+                valid.append(
+                    SymlinkEntry(
+                        rel_path=rel_path,
+                        link_path=entry_path,
+                        target_path=target_path,
+                        target_dir=target_path.parent,
+                    )
+                )
+            elif recursive and entry.is_dir(follow_symlinks=False):
+                _visit(entry_path)
+
+    _visit(dir_path)
+    return valid, broken
+
+
+def is_subpath(path: Path, parent: Path) -> bool:
+    """Return True if path is strictly inside parent."""
+    try:
+        path.relative_to(parent)
+        return path != parent
+    except ValueError:
+        return False
+
+
+def confirm(prompt: str) -> bool:
+    """Prompt the user for y/N confirmation."""
+    try:
+        answer = input(f"{prompt} [y/N] ").strip().lower()
+    except EOFError:
+        return False
+    return answer in ("y", "yes")
+
+
+def process_directory(
+    raw_dir: str,
+    *,
+    dry_run: bool = False,
+    verbose: bool = False,
+    quiet: bool = False,
+    recursive: bool = False,
+    ignore_broken: bool = False,
+    interactive: bool = False,
+) -> ProcessResult:
+    """Process a single directory according to back2src rules."""
+    dir_path = Path(os.path.abspath(raw_dir))
+
+    if not os.path.lexists(dir_path):
+        return ProcessResult("error", f"{raw_dir}: no such directory")
+
+    if dir_path.is_symlink():
+        return ProcessResult("error", f"{raw_dir}: is a symlink, not a directory")
+
+    if not dir_path.is_dir():
+        return ProcessResult("error", f"{raw_dir}: not a directory")
+
+    real_dir = Path(os.path.realpath(dir_path))
+
+    try:
+        symlinks, broken = scan_symlinks(
+            dir_path,
+            recursive=recursive,
+            ignore_broken=ignore_broken,
+        )
+    except OSError as exc:
+        return ProcessResult("error", f"{raw_dir}: failed to scan: {exc}")
+
+    if broken:
+        broken_list = ", ".join(str(p.relative_to(dir_path)) for p in broken)
+        return ProcessResult(
+            "error",
+            f"{raw_dir}: contains broken symlink(s): {broken_list}",
+        )
+
+    if not symlinks:
+        return ProcessResult("skipped", f"{raw_dir}: no symlinks found")
+
+    source_dirs = {entry.target_dir for entry in symlinks}
+    if len(source_dirs) > 1:
+        dirs_str = ", ".join(str(d) for d in sorted(source_dirs))
+        return ProcessResult(
+            "skipped",
+            f"{raw_dir}: symlinks point to multiple source directories: {dirs_str}",
+        )
+
+    src_dir = next(iter(source_dirs))
+
+    # Validate relationship between dir_path and src_dir
+    if src_dir == real_dir:
+        return ProcessResult(
+            "skipped",
+            f"{raw_dir}: symlinks point to files in the same directory",
+        )
+
+    if is_subpath(src_dir, real_dir):
+        return ProcessResult(
+            "error",
+            f"{raw_dir}: source directory {src_dir} is inside target directory",
+        )
+
+    # Check for duplicate targets or targets pointing to dir_path itself
+    seen_targets = set()
+    for entry in symlinks:
+        if entry.target_path == real_dir:
+            return ProcessResult(
+                "error",
+                f"{raw_dir}: symlink {entry.rel_path} points to target directory itself",
+            )
+        if is_subpath(entry.target_path, real_dir):
+            return ProcessResult(
+                "error",
+                f"{raw_dir}: symlink {entry.rel_path} points inside target directory",
+            )
+        if entry.target_path in seen_targets:
+            return ProcessResult(
+                "error",
+                f"{raw_dir}: multiple symlinks point to the same source file {entry.target_path}",
+            )
+        seen_targets.add(entry.target_path)
+
+    already_in_src = Path(os.path.realpath(dir_path.parent)) == src_dir
+    dest_dir = dir_path if already_in_src else (src_dir / dir_path.name)
+
+    if not already_in_src and os.path.lexists(dest_dir):
+        return ProcessResult(
+            "error",
+            f"{raw_dir}: destination already exists: {dest_dir}",
+        )
+
+    prefix = "[dry-run] " if dry_run else ""
+
+    if interactive and not dry_run:
+        summary = (
+            f"Process {dir_path} -> {dest_dir} "
+            f"({len(symlinks)} symlink(s) from {src_dir})?"
+        )
+        if not confirm(summary):
+            return ProcessResult("skipped", f"{raw_dir}: skipped by user")
+
+    if not quiet:
+        if already_in_src:
+            print(f"{prefix}{dir_path}: already in {src_dir} ({len(symlinks)} symlink(s))")
+        else:
+            print(f"{prefix}mv {dir_path} -> {dest_dir}")
+
+    if not dry_run:
+        try:
+            if not already_in_src:
+                shutil.move(str(dir_path), str(dest_dir))
+        except OSError as exc:
+            return ProcessResult(
+                "error",
+                f"{raw_dir}: failed to move directory to {dest_dir}: {exc}",
+            )
+
+    for entry in symlinks:
+        new_link_path = dest_dir / entry.rel_path
+        if verbose or dry_run:
+            if not quiet:
+                print(f"{prefix}  rm {new_link_path}")
+                print(f"{prefix}  mv {entry.target_path} -> {new_link_path}")
+
+        if not dry_run:
+            try:
+                new_link_path.unlink()
+                shutil.move(str(entry.target_path), str(new_link_path))
+            except OSError as exc:
+                return ProcessResult(
+                    "error",
+                    f"{raw_dir}: failed replacing {new_link_path} with {entry.target_path}: {exc}",
+                )
+
+    return ProcessResult(
+        "processed",
+        f"{raw_dir}: moved to {dest_dir} and absorbed {len(symlinks)} file(s)",
+    )
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="back2src",
+        description=_(
+            "Batch-process directories containing symlinks: move each directory "
+            "into the common source directory of its symlink targets, remove the "
+            "symlinks, and move+rename the original files into the directory."
+        ),
+    )
+    parser.add_argument(
+        "dirs",
+        metavar="DIRS",
+        nargs="+",
+        help=_("Directories to process."),
+    )
+    parser.add_argument(
+        "-n",
+        "--dry-run",
+        action="store_true",
+        help=_("Show what would be done without making any changes."),
+    )
+    parser.add_argument(
+        "-r",
+        "--recursive",
+        action="store_true",
+        help=_("Also scan symlinks inside subdirectories of each target directory."),
+    )
+    parser.add_argument(
+        "--ignore-broken",
+        action="store_true",
+        help=_("Ignore broken symlinks instead of treating them as errors."),
+    )
+    parser.add_argument(
+        "-i",
+        "--interactive",
+        action="store_true",
+        help=_("Prompt before processing each directory."),
+    )
+    verbosity = parser.add_mutually_exclusive_group()
+    verbosity.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help=_("Print detailed output, including skipped directories and file moves."),
+    )
+    verbosity.add_argument(
+        "-q",
+        "--quiet",
+        action="store_true",
+        help=_("Suppress non-error output."),
+    )
+    parser.add_argument(
+        "-V",
+        "--version",
+        action="store_true",
+        help=_("Output version information and exit."),
+    )
+    return parser
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    argv_list = list(sys.argv if argv is None else argv)
+    init_i18n(argv_list[0] if argv_list else "back2src")
+
+    # Handle -V / --version before requiring positional DIRS
+    raw_args = argv_list[1:] if argv is None else list(argv)
+    if "-V" in raw_args or "--version" in raw_args:
+        version(sys.stdout)
+        return 0
+
+    parser = build_parser()
+    args = parser.parse_args(raw_args)
+
+    has_error = False
+    for raw_dir in args.dirs:
+        result = process_directory(
+            raw_dir,
+            dry_run=args.dry_run,
+            verbose=args.verbose,
+            quiet=args.quiet,
+            recursive=args.recursive,
+            ignore_broken=args.ignore_broken,
+            interactive=args.interactive,
+        )
+        if result.status == "error":
+            has_error = True
+            print(f"back2src: error: {result.message}", file=sys.stderr)
+        elif result.status == "skipped" and args.verbose and not args.quiet:
+            print(f"skip: {result.message}")
+
+    return 1 if has_error else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

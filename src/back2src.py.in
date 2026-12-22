@@ -9,6 +9,8 @@ and replace the symlinks with the original files (renamed to the symlink names).
 from __future__ import annotations
 
 import argparse
+import gettext
+import locale
 import os
 import shutil
 import sys
@@ -16,9 +18,20 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Sequence, TextIO, Tuple
 
-from commons import init_i18n
-
+TEXT_DOMAIN = "back2src"
 __version__ = "@VERSION@"
+
+
+def init_i18n(argv0: str) -> gettext.NullTranslations:
+    locale.setlocale(locale.LC_ALL, "")
+    localedir = os.environ.get("BACK2SRC_LOCALEDIR")
+    if not localedir and "/" in argv0:
+        build_po = Path(argv0).resolve().parent / "po"
+        if build_po.is_dir():
+            localedir = str(build_po)
+    trans = gettext.translation(TEXT_DOMAIN, localedir=localedir, fallback=True)
+    trans.install()
+    return trans
 
 
 @dataclass
