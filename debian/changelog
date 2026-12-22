@@ -1,3 +1,11 @@
+back2src (0.0.5) unstable; urgency=medium
+
+  * Apply --pin-size per recursively scanned directory rather than
+    blocking traversal at the root dir argument; unify -r and --rooted
+    recursive walking.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Wed, 23 Dec 2026 02:53:35 +0800
+
 back2src (0.0.4) unstable; urgency=medium
 
   * Add -s/--pin-size SIZE option (default 1G) to pin and skip

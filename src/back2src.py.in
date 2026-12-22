@@ -240,7 +240,7 @@ def process_directory(
         return ProcessResult("skipped", f"{raw_dir}: no symlinks found")
 
     try:
-        pinned = find_pinned_file(dir_path, pin_size, recursive=recursive)
+        pinned = find_pinned_file(dir_path, pin_size, recursive=True)
     except OSError as exc:
         return ProcessResult("error", f"{raw_dir}: failed to stat files: {exc}")
 
@@ -387,9 +387,10 @@ def process_directory(
     )
 
 
-def process_rooted(
+def process_recursive(
     raw_dir: str,
     *,
+    rooted: bool = False,
     dry_run: bool = False,
     verbose: bool = False,
     quiet: bool = False,
@@ -398,8 +399,8 @@ def process_rooted(
     hardlinks: bool = False,
     pin_size: int = DEFAULT_PIN_SIZE,
 ) -> List[ProcessResult]:
-    """Recursively process subdirectories under raw_dir, preserving relative paths
-    from raw_dir inside each common source directory, and pruning empty parents."""
+    """Recursively scan directories under raw_dir; move each qualifying unpinned
+    directory (preserving relative paths when rooted=True) and prune empty parents."""
     root_dir = Path(os.path.abspath(raw_dir))
 
     if not os.path.lexists(root_dir):
@@ -416,11 +417,8 @@ def process_rooted(
     def _walk(current: Path) -> bool:
         """Return True if current itself was moved away."""
         try:
-            symlinks, broken = scan_symlinks(
-                current,
-                recursive=True,
-                ignore_broken=ignore_broken,
-            )
+            symlinks, broken = scan_symlinks(current, recursive=True, ignore_broken=ignore_broken)
+            pinned = find_pinned_file(current, pin_size, recursive=True)
         except OSError as exc:
             results.append(ProcessResult("error", f"{current}: failed to scan: {exc}"))
             return False
@@ -430,25 +428,22 @@ def process_rooted(
             return False
 
         source_dirs = {entry.target_dir for entry in symlinks}
-        if not broken and len(source_dirs) == 1:
-            rel_sub = current.relative_to(root_dir)
-            dest_rel = root_name if rel_sub == Path(".") else (root_name / rel_sub)
+        if not broken and pinned is None and len(source_dirs) == 1:
+            dest_rel: Optional[Path] = None
+            if rooted:
+                rel_sub = current.relative_to(root_dir)
+                dest_rel = root_name if rel_sub == Path(".") else (root_name / rel_sub)
             res = process_directory(
                 str(current),
-                dry_run=dry_run,
-                verbose=verbose,
-                quiet=quiet,
-                recursive=True,
-                ignore_broken=ignore_broken,
-                interactive=interactive,
-                hardlinks=hardlinks,
-                pin_size=pin_size,
-                dest_rel=dest_rel,
+                dry_run=dry_run, verbose=verbose, quiet=quiet,
+                recursive=True, ignore_broken=ignore_broken,
+                interactive=interactive, hardlinks=hardlinks,
+                pin_size=pin_size, dest_rel=dest_rel,
             )
             results.append(res)
             return res.status == "processed"
 
-        # Multiple source directories (or broken symlinks in a child): descend
+        # Multiple source dirs, pinned file in subtree, or broken symlink: descend
         try:
             with os.scandir(current) as it:
                 entries = sorted(it, key=lambda e: e.name)
@@ -456,36 +451,30 @@ def process_rooted(
             results.append(ProcessResult("error", f"{current}: failed to scan: {exc}"))
             return False
 
-        subdirs = [
-            Path(e.path)
-            for e in entries
-            if not e.is_symlink() and e.is_dir(follow_symlinks=False)
-        ]
+        subdirs = [Path(e.path) for e in entries if not e.is_symlink() and e.is_dir(follow_symlinks=False)]
         if not subdirs:
-            # Leaf directory with broken links or multiple source dirs: let process_directory report it
             res = process_directory(
                 str(current),
-                dry_run=dry_run,
-                verbose=verbose,
-                quiet=quiet,
-                recursive=True,
-                ignore_broken=ignore_broken,
-                interactive=interactive,
-                hardlinks=hardlinks,
+                dry_run=dry_run, verbose=verbose, quiet=quiet,
+                recursive=True, ignore_broken=ignore_broken,
+                interactive=interactive, hardlinks=hardlinks,
                 pin_size=pin_size,
             )
             results.append(res)
             return False
+
+        if pinned is not None and pinned[0].parent == Path("."):
+            results.append(
+                ProcessResult("skipped", f"{current}: pinned (file {pinned[0]} is {pinned[1]} bytes >= {pin_size})")
+            )
 
         moved_any = False
         for sub in subdirs:
             if _walk(sub):
                 moved_any = True
 
-        # Prune empty parent directory after moving children out
         if moved_any:
             if dry_run:
-                # In dry-run, check whether only moved subdirs existed
                 if not quiet and verbose:
                     print(f"{prefix}rmdir (if empty) {current}")
             else:
@@ -561,28 +550,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     has_error = False
     for raw_dir in args.dirs:
-        if args.rooted:
-            results = process_rooted(
+        if args.recursive or args.rooted:
+            results = process_recursive(
                 raw_dir,
-                dry_run=args.dry_run,
-                verbose=args.verbose,
-                quiet=args.quiet,
-                ignore_broken=args.ignore_broken,
-                interactive=args.interactive,
-                hardlinks=args.hardlinks,
-                pin_size=args.pin_size,
+                rooted=args.rooted,
+                dry_run=args.dry_run, verbose=args.verbose, quiet=args.quiet,
+                ignore_broken=args.ignore_broken, interactive=args.interactive,
+                hardlinks=args.hardlinks, pin_size=args.pin_size,
             )
         else:
             results = [
                 process_directory(
                     raw_dir,
-                    dry_run=args.dry_run,
-                    verbose=args.verbose,
-                    quiet=args.quiet,
-                    recursive=args.recursive,
-                    ignore_broken=args.ignore_broken,
-                    interactive=args.interactive,
-                    hardlinks=args.hardlinks,
+                    dry_run=args.dry_run, verbose=args.verbose, quiet=args.quiet,
+                    recursive=False, ignore_broken=args.ignore_broken,
+                    interactive=args.interactive, hardlinks=args.hardlinks,
                     pin_size=args.pin_size,
                 )
             ]

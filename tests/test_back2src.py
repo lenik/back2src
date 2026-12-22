@@ -247,6 +247,36 @@ class Back2SrcTests(unittest.TestCase):
         self.assertTrue((src / "bundle" / "link.bin").is_file())
         self.assertTrue((src / "bundle" / "local.bin").is_file())
 
+    def test_pin_size_applies_to_recursively_scanned_dirs_not_blocking_root(self) -> None:
+        dl = self.root / "data" / "downloads"
+        dl.mkdir(parents=True)
+        (dl / "raw_a.mkv").write_bytes(b"a" * 2048)
+        (dl / "raw_b.srt").write_text("subtitles")
+
+        # Case 1: pinned file inside sibling subdir (both point to same src dir)
+        work = self.root / "work"
+        (work / "movie-a").mkdir(parents=True)
+        (work / "movie-a" / "Movie A.mkv").symlink_to(dl / "raw_a.mkv")
+        (work / "movie-b").mkdir(parents=True)
+        (work / "movie-b" / "Movie B.mkv").write_bytes(b"z" * 1024)  # >= 1K -> pinned!
+        (work / "movie-b" / "Movie B.srt").symlink_to(dl / "raw_b.srt")
+        # Also a large file directly in dir-argument work
+        (work / "root_big.iso").write_bytes(b"r" * 1024)
+
+        rc = back2src.main(["--rooted", "-r", "-s", "1K", str(work)])
+        self.assertEqual(rc, 0)
+
+        # movie-a was NOT pinned -> moved into dl/work/movie-a
+        self.assertFalse((work / "movie-a").exists())
+        self.assertEqual((dl / "work" / "movie-a" / "Movie A.mkv").read_bytes(), b"a" * 2048)
+
+        # movie-b IS pinned -> stayed untouched
+        self.assertTrue((work / "movie-b" / "Movie B.mkv").is_file())
+        self.assertTrue((work / "movie-b" / "Movie B.srt").is_symlink())
+        self.assertTrue((dl / "raw_b.srt").is_file())
+        # root_big.iso stayed in work
+        self.assertTrue((work / "root_big.iso").is_file())
+
     def test_destination_collision_rejected(self) -> None:
         src = self.root / "src"
         src.mkdir()
