@@ -37,9 +37,26 @@ pkgdocdir = datadir / 'doc' / meson.project_name()
 
 subdir('po')
 
+ize_cfg = configuration_data()
+ize_cfg.set('PACKAGE', meson.project_name())
+ize_cfg.set('VERSION', meson.project_version())
+ize_cfg.set('PREFIX', get_option('prefix'))
+ize_cfg.set('BINDIR', bindir)
+ize_cfg.set('DATADIR', datadir)
+ize_cfg.set('LIBDIR', prefix / get_option('libdir'))
+ize_cfg.set('LIBEXECDIR', prefix / get_option('libexecdir'))
+ize_cfg.set('SBINDIR', prefix / get_option('sbindir'))
+ize_cfg.set('LOCALEDIR', prefix / get_option('localedir'))
+
+back2src_py = configure_file(
+    input: 'src/back2src.py.in',
+    output: 'back2src.py',
+    configuration: ize_cfg,
+)
+
 back2src_exe = custom_target(
     'back2src',
-    input: 'src/back2src.py',
+    input: back2src_py,
     output: 'back2src',
     command: [
         py,
@@ -102,7 +119,7 @@ test(
     py,
     args: ['-m', 'unittest', 'discover', '-s', (meson.project_source_root() / 'tests'), '-p', 'test_*.py'],
     env: [
-        'PYTHONPATH=' + (meson.project_source_root() / 'src'),
+        'PYTHONPATH=' + meson.project_build_root() + ':' + (meson.project_source_root() / 'src'),
         'BACK2SRC_LOCALEDIR=' + (meson.project_build_root() / 'po'),
     ],
 )
@@ -132,17 +149,9 @@ run_target(
     'install-symlinks',
     command: [
         'bash',
-        '-euc', '''
-            prefix="@0@"
-            bindir="@1@"
-            datadir="@2@"
-            mandir="@3@"
-            mkdir -p "$bindir" "$datadir/bash-completion/completions" "$mandir/man1"
-            sudo ln -sfn "@BUILD_ROOT@/back2src" "$bindir/back2src"
-            sudo ln -sfn "@BUILD_ROOT@/back2src.1" "$mandir/man1/back2src.1"
-            sudo ln -sfn "@SOURCE_ROOT@/back2src.bash" "$datadir/bash-completion/completions/back2src"
-            printf "Symlinks installed under %s\n" "$prefix"
-        '''.format(get_option('prefix'), bindir, datadir, mandir),
+        meson.project_source_root() / 'scripts' / 'install-symlinks.sh',
+        meson.project_source_root(),
+        meson.project_build_root(),
     ],
 )
 
@@ -150,20 +159,8 @@ run_target(
     'uninstall-symlinks',
     command: [
         'bash',
-        '-euc', '''
-            prefix="@0@"
-            bindir="@1@"
-            datadir="@2@"
-            mandir="@3@"
-            for p in "$bindir/back2src" "$mandir/man1/back2src.1" "$datadir/bash-completion/completions/back2src"
-            do
-                if [ -L "$p" ]; then
-                    sudo rm -f "$p"
-                    printf "Removed %s\n" "$p"
-                else
-                    printf "Skipped (not a symlink): %s\n" "$p"
-                fi
-            done
-        '''.format(get_option('prefix'), bindir, datadir, mandir),
+        meson.project_source_root() / 'scripts' / 'uninstall-symlinks.sh',
+        meson.project_source_root(),
+        meson.project_build_root(),
     ],
 )

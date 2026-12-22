@@ -4,12 +4,15 @@
 %{!?version:%global version 0.0.0}
 %{!?srcversion:%global srcversion %{version}}
 
+%global debug_package %{nil}
+
 Name:           back2src
 Version:        %{version}
 Release:        1%{?dist}
-Summary:        Meson-based CLI project template with example app
+Summary:        Move symlink-bearing directories back into their source directory
 
 License:        AGPL-3.0-or-later
+BuildArch:      noarch
 URL:            https://github.com/lenik/back2src
 Packager:       Lenik <back2src@bodz.net>
 Source0:        %{name}-%{srcversion}.tar.xz
@@ -23,9 +26,10 @@ BuildRequires:  asciidoctor
 Requires:       python3
 
 %description
-back2src is a template repository for small Python command-line utilities.
-It currently ships the back2src example application and Debian packaging
-metadata, and includes Python unittest integration.
+back2src batch-processes directories containing symbolic links: when all
+symlinks in a directory point to targets in the same source directory, it
+moves the directory into that source directory, removes the symlinks, and
+moves/renames the original files into the directory under the symlink names.
 
 %prep
 %setup -q -n %{name}-%{srcversion}
@@ -46,12 +50,11 @@ meson install -C build --destdir=%{buildroot}
 
 %files
 %{_bindir}/back2src
-%{_bindir}/common_lib.py
+%{_bindir}/commons.py
 %{_datadir}/bash-completion/completions/back2src
 %{_mandir}/man1/back2src.1*
-%{_datadir}/doc/%{name}/
 %{_datadir}/locale/*/LC_MESSAGES/back2src.mo
-
+%{_datadir}/doc/back2src/
 %changelog
 * Thu Aug 20 2026 Lenik <back2src@bodz.net>
 - Align spec with debian/control (Meson, AGPL-3.0-or-later).

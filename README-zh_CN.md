@@ -1,35 +1,103 @@
 # back2src
 
-`back2src` 是一个 Python + Meson 命令行应用项目模板。  
-`back2src` 是此模板中的一个**示例应用**；同一仓库中可以继续添加更多应用。
+`back2src` 是一个批量处理包含符号链接目录的命令行工具：当一个目录中的所有符号链接都指向**同一个原目录**下的文件时，`back2src` 会把该目录移动回原目录中，删除其中的符号链接，并将原文件按符号链接名重命名后移入该目录。
 
-## 仓库结构
+## 工作机制（可视化演示）
 
-- `src/` - Python 源码（示例 `back2src.py` 与共享辅助模块 `commons.py`）
-- `tests/` - Python 单元测试（`unittest`）
-- `debian/` - Debian 打包元数据
-- `po/` - gettext 翻译目录
-- `man/` - AsciiDoc man 页源文件（`man/*.adoc`）
-- `meson.build` - 安装、测试与辅助目标
+### 处理前（Before）
 
-## 示例应用：`back2src`
+假设 `/data/downloads/` 下存放着原始下载文件，你在 `/work/` 下通过建目录和符号链接对文件做了重命名整理：
 
-`back2src` 是一个类似 `cat` 的工具：
-
-```bash
-back2src [OPTION]... [FILE]...
+```text
+/
+├── data/
+│   └── downloads/                    # <-- 共同原目录（src_dir）
+│       ├── RAW_2026_ep01_1080p.mkv
+│       ├── RAW_2026_ep01_chs.srt
+│       └── other_file.zip            # （未被引用，保持不动）
+└── work/
+    ├── movie-a/                      # <-- 目标目录（所有符号链接均指向 /data/downloads）
+    │   ├── Movie A.mkv  -> /data/downloads/RAW_2026_ep01_1080p.mkv
+    │   ├── Movie A.srt  -> ../../data/downloads/RAW_2026_ep01_chs.srt
+    │   └── notes.txt                 # （普通文件，原样保留）
+    ├── plain-dir/                    # <-- 无符号链接 -> 跳过
+    │   └── readme.txt
+    └── mixed-dir/                    # <-- 符号链接指向多个不同原目录 -> 跳过
+        ├── a.mkv        -> /data/downloads/other_file.zip
+        └── b.mkv        -> /mnt/archive/clip.mkv
 ```
 
-- 如果未提供 `FILE`，则从 `stdin` 读取。
-- 如果某个 `FILE` 为 `-`，则在该位置从 `stdin` 读取。
-- 输出写入 `stdout`。
+使用 `ls -la` 查看 `/work/movie-a`：
+
+```text
+$ ls -la /work/movie-a
+lrwxrwxrwx  Movie A.mkv -> /data/downloads/RAW_2026_ep01_1080p.mkv
+lrwxrwxrwx  Movie A.srt -> ../../data/downloads/RAW_2026_ep01_chs.srt
+-rw-r--r--  notes.txt
+```
+
+### 执行 `back2src`
+
+建议先用 `-n`（`--dry-run`）预览，或加上 `-v`（`--verbose`）查看详细过程：
+
+```bash
+back2src -v /work/movie-a /work/plain-dir /work/mixed-dir
+```
+
+```text
+mv /work/movie-a -> /data/downloads/movie-a
+  rm /data/downloads/movie-a/Movie A.mkv
+  mv /data/downloads/RAW_2026_ep01_1080p.mkv -> /data/downloads/movie-a/Movie A.mkv
+  rm /data/downloads/movie-a/Movie A.srt
+  mv /data/downloads/RAW_2026_ep01_chs.srt -> /data/downloads/movie-a/Movie A.srt
+skip: /work/plain-dir: no symlinks found
+skip: /work/mixed-dir: symlinks point to multiple source directories: /data/downloads, /mnt/archive
+```
+
+### 处理后（After）
+
+```text
+/
+├── data/
+│   └── downloads/
+│       ├── movie-a/                  # <-- 目录已移动到原目录中
+│       │   ├── Movie A.mkv           # <-- 原文件已按符号名重命名并移入（变为普通文件）
+│       │   ├── Movie A.srt           # <-- 原文件已按符号名重命名并移入（变为普通文件）
+│       │   └── notes.txt             # <-- 原普通文件保留
+│       └── other_file.zip            # <-- 未引用的文件不受影响
+└── work/
+    ├── plain-dir/                    # <-- 未变动（已跳过）
+    │   └── readme.txt
+    └── mixed-dir/                    # <-- 未变动（已跳过）
+        ├── a.mkv -> /data/downloads/other_file.zip
+        └── b.mkv -> /mnt/archive/clip.mkv
+```
+
+使用 `ls -la` 查看 `/data/downloads/movie-a`：
+
+```text
+$ ls -la /data/downloads/movie-a
+-rw-r--r--  Movie A.mkv
+-rw-r--r--  Movie A.srt
+-rw-r--r--  notes.txt
+```
+
+## 用法与选项
+
+```bash
+back2src [OPTION]... DIRS...
+```
 
 支持的选项：
 
-- `-v`, `--verbose`
-- `-q`, `--quiet`
-- `-h`, `--help`
-- `--version`
+- `-n`, `--dry-run` - 仅预览将要执行的操作，不修改文件系统
+- `-r`, `--recursive` - 递归扫描目标目录子目录中的符号链接
+- `--ignore-broken` - 忽略损坏（悬空）的符号链接，而非视为错误
+- `-i`, `--interactive` - 处理每个目录前交互确认
+- `-v`, `--verbose` - 输出详细信息（包括跳过的目录和逐个文件移动记录）
+- `-q`, `--quiet` - 静默模式，仅输出错误
+- `-h`, `--help` - 显示帮助并退出
+- `-V`, `--version` - 显示版本信息并退出
 
 ## 构建与测试
 
@@ -39,9 +107,7 @@ back2src [OPTION]... [FILE]...
 sudo apt install meson ninja-build python3 gettext asciidoctor
 ```
 
-### 配置并构建
-
-使用绝对构建目录 `/build`：
+### 配置与构建
 
 ```bash
 meson setup /build
@@ -54,65 +120,11 @@ ninja -C /build
 meson test -C /build
 ```
 
-Meson 通过 `python3 -m unittest discover` 执行 `tests/test_*.py`。
-
-## i18n（gettext）
-
-`back2src` 使用 `po/` 下的 gettext 翻译文件（`*.po` 与生成的 `.mo` 文件）。
-
-Back2src 风格建议 `po/LINGUAS` 至少包含：**ar bn de es fr hi id it ja ko pt ru sv
-ta te th tr ur vi zh_CN zh_TW**（英文为 msgid 源语言；`zh-cn`/`zh-tw` 对应
-`zh_CN`/`zh_TW`）。
-
-- 安装后运行时从系统 locale 目录加载翻译。
-- 开发态运行（`/build/back2src`）若存在 `/build/po`，会优先使用项目内翻译资源。
-
-### 同步翻译词条
-
-使用 `posync` 从当前源码字符串同步词条：
-
-```bash
-ninja -C /build posync
-```
-
-`posync` 会：
-
-- 为 `po/LINGUAS` 中每种语言补齐缺失消息
-- 移除源码中已不再使用的废弃消息
-
-### 构建翻译文件
-
-```bash
-ninja -C /build
-```
-
-### 快速测试语言
-
-建议优先使用 `LANGUAGE=<lang>`，在开发环境中选择更稳定：
-
-```bash
-LANGUAGE=ja /build/back2src -h
-LANGUAGE=zh_CN /build/back2src -h
-```
-
-`LANG=<lang>.<encoding>` 是否生效取决于系统是否已生成对应 locale。
-
-## 安装 / 符号链接辅助命令
-
-常规安装：
+## 安装与打包
 
 ```bash
 meson install -C /build
 ```
-
-调试符号链接工作流（在已配置的安装前缀下）：
-
-```bash
-ninja -C /build install-symlinks
-ninja -C /build uninstall-symlinks
-```
-
-## Debian 打包
 
 ```bash
 dpkg-buildpackage -us -uc

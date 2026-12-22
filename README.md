@@ -1,35 +1,103 @@
 # back2src
 
-`back2src` is a Python + Meson project template for small command-line apps.
-`back2src` is one **example app** in this template; more apps can be added in the same repository.
+`back2src` is a CLI utility for batch-processing directories that contain symbolic links: when all symlinks in a directory point to files in the **same source directory**, `back2src` moves the directory back into that source directory, removes the symlinks, and moves + renames the original files into the directory under the symlink names.
 
-## Repository layout
+## How it works (Visual Walkthrough)
 
-- `src/` - Python sources (`back2src.py` example app and `commons.py` shared helpers)
-- `tests/` - Python unit tests (`unittest`)
-- `debian/` - Debian packaging metadata
-- `po/` - gettext message catalogs
-- `man/` - AsciiDoc man page sources (`man/*.adoc`)
-- `meson.build` - install rules, tests, and helper targets
+### Before
 
-## Example app: `back2src`
+Suppose you have raw downloaded files in `/data/downloads/` and organized them in `/work/` using directories with nicely named symlinks:
 
-`back2src` is a cat-like utility:
-
-```bash
-back2src [OPTION]... [FILE]...
+```text
+/
+├── data/
+│   └── downloads/                    # <-- Common source directory (src_dir)
+│       ├── RAW_2026_ep01_1080p.mkv
+│       ├── RAW_2026_ep01_chs.srt
+│       └── other_file.zip            # (not referenced; stays untouched)
+└── work/
+    ├── movie-a/                      # <-- Target directory (all symlinks -> /data/downloads)
+    │   ├── Movie A.mkv  -> /data/downloads/RAW_2026_ep01_1080p.mkv
+    │   ├── Movie A.srt  -> ../../data/downloads/RAW_2026_ep01_chs.srt
+    │   └── notes.txt                 # (regular file; preserved)
+    ├── plain-dir/                    # <-- No symlinks -> SKIPPED
+    │   └── readme.txt
+    └── mixed-dir/                    # <-- Symlinks point to 2 different dirs -> SKIPPED
+        ├── a.mkv        -> /data/downloads/other_file.zip
+        └── b.mkv        -> /mnt/archive/clip.mkv
 ```
 
-- If no `FILE` is provided, it reads from `stdin`.
-- If a `FILE` is `-`, it reads from `stdin` at that position.
-- Output is written to `stdout`.
+Inspecting `/work/movie-a` with `ls -la`:
+
+```text
+$ ls -la /work/movie-a
+lrwxrwxrwx  Movie A.mkv -> /data/downloads/RAW_2026_ep01_1080p.mkv
+lrwxrwxrwx  Movie A.srt -> ../../data/downloads/RAW_2026_ep01_chs.srt
+-rw-r--r--  notes.txt
+```
+
+### Run `back2src`
+
+Preview first with `-n` (`--dry-run`), or run with `-v` (`--verbose`):
+
+```bash
+back2src -v /work/movie-a /work/plain-dir /work/mixed-dir
+```
+
+```text
+mv /work/movie-a -> /data/downloads/movie-a
+  rm /data/downloads/movie-a/Movie A.mkv
+  mv /data/downloads/RAW_2026_ep01_1080p.mkv -> /data/downloads/movie-a/Movie A.mkv
+  rm /data/downloads/movie-a/Movie A.srt
+  mv /data/downloads/RAW_2026_ep01_chs.srt -> /data/downloads/movie-a/Movie A.srt
+skip: /work/plain-dir: no symlinks found
+skip: /work/mixed-dir: symlinks point to multiple source directories: /data/downloads, /mnt/archive
+```
+
+### After
+
+```text
+/
+├── data/
+│   └── downloads/
+│       ├── movie-a/                  # <-- Directory moved into source directory
+│       │   ├── Movie A.mkv           # <-- Original file moved & renamed (no longer a symlink)
+│       │   ├── Movie A.srt           # <-- Original file moved & renamed (no longer a symlink)
+│       │   └── notes.txt             # <-- Regular file preserved
+│       └── other_file.zip            # <-- Unreferenced file untouched
+└── work/
+    ├── plain-dir/                    # <-- Untouched (skipped)
+    │   └── readme.txt
+    └── mixed-dir/                    # <-- Untouched (skipped)
+        ├── a.mkv -> /data/downloads/other_file.zip
+        └── b.mkv -> /mnt/archive/clip.mkv
+```
+
+Inspecting `/data/downloads/movie-a` with `ls -la`:
+
+```text
+$ ls -la /data/downloads/movie-a
+-rw-r--r--  Movie A.mkv
+-rw-r--r--  Movie A.srt
+-rw-r--r--  notes.txt
+```
+
+## Usage
+
+```bash
+back2src [OPTION]... DIRS...
+```
 
 Supported options:
 
-- `-v`, `--verbose`
-- `-q`, `--quiet`
-- `-h`, `--help`
-- `--version`
+- `-n`, `--dry-run` - Show what would be done without making any changes
+- `-r`, `--recursive` - Also scan symlinks inside subdirectories of each target directory
+- `--ignore-broken` - Ignore broken symlinks instead of treating them as errors
+- `-i`, `--interactive` - Prompt before processing each directory
+- `-v`, `--verbose` - Print detailed output, including skipped directories and file moves
+- `-q`, `--quiet` - Suppress non-error output
+- `-h`, `--help` - Display help and exit
+- `-V`, `--version` - Output version information and exit
 
 ## Build and test
 
@@ -40,8 +108,6 @@ sudo apt install meson ninja-build python3 gettext asciidoctor
 ```
 
 ### Configure and build
-
-Use the absolute build directory `/build`:
 
 ```bash
 meson setup /build
@@ -54,65 +120,11 @@ ninja -C /build
 meson test -C /build
 ```
 
-Meson runs `python3 -m unittest discover` against `tests/test_*.py`.
-
-## i18n (gettext)
-
-`back2src` uses gettext translations under `po/` (`*.po` + generated `.mo` files).
-
-Back2src style recommends `po/LINGUAS` cover at least: **ar bn de es fr hi id it
-ja ko pt ru sv ta te th tr ur vi zh_CN zh_TW** (English is the msgid source;
-`zh-cn`/`zh-tw` map to `zh_CN`/`zh_TW`).
-
-- Installed runtime loads translations from system locale dir.
-- Dev runtime (`/build/back2src`) prefers project-local translations from `/build/po` if present.
-
-### Sync translation catalogs
-
-Use `posync` to update catalogs from current source strings:
-
-```bash
-ninja -C /build posync
-```
-
-`posync` will:
-
-- add missing messages into each language from `po/LINGUAS`
-- remove obsolete messages no longer used in source
-
-### Build translation files
-
-```bash
-ninja -C /build
-```
-
-### Quick locale testing
-
-Prefer `LANGUAGE=<lang>` for predictable gettext selection in dev shells:
-
-```bash
-LANGUAGE=ja /build/back2src -h
-LANGUAGE=zh_CN /build/back2src -h
-```
-
-`LANG=<lang>.<encoding>` may depend on whether that locale is generated on your system.
-
-## Install / symlink helpers
-
-Normal install:
+## Install / Debian package
 
 ```bash
 meson install -C /build
 ```
-
-Debug symlink workflow (under configured prefix):
-
-```bash
-ninja -C /build install-symlinks
-ninja -C /build uninstall-symlinks
-```
-
-## Debian package
 
 ```bash
 dpkg-buildpackage -us -uc

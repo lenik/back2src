@@ -1,17 +1,229 @@
 from __future__ import annotations
 
-import io
+import os
+import tempfile
 import unittest
+from pathlib import Path
 
-from commons import copy_stream
+import back2src
 
 
-class Back2srcTests(unittest.TestCase):
-    def test_copy_stream_roundtrip(self) -> None:
-        src = io.BytesIO(b"alpha\nbeta\n")
-        dst = io.BytesIO()
-        copy_stream(src, dst)
-        self.assertEqual(dst.getvalue(), b"alpha\nbeta\n")
+class Back2SrcTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_basic_single_and_multiple_symlinks(self) -> None:
+        src = self.root / "src"
+        src.mkdir()
+        (src / "orig1.txt").write_text("hello 1")
+        (src / "orig2.txt").write_text("hello 2")
+        (src / "unrelated.txt").write_text("stay here")
+
+        work = self.root / "work" / "bundle"
+        work.mkdir(parents=True)
+        (work / "renamed1.txt").symlink_to(src / "orig1.txt")
+        rel_target = os.path.relpath(src / "orig2.txt", work)
+        (work / "renamed2.txt").symlink_to(rel_target)
+        (work / "extra.txt").write_text("regular file")
+
+        rc = back2src.main([str(work)])
+        self.assertEqual(rc, 0)
+
+        self.assertFalse(work.exists())
+        moved = src / "bundle"
+        self.assertTrue(moved.is_dir())
+
+        self.assertFalse((src / "orig1.txt").exists())
+        self.assertFalse((src / "orig2.txt").exists())
+        self.assertTrue((src / "unrelated.txt").is_file())
+
+        f1 = moved / "renamed1.txt"
+        f2 = moved / "renamed2.txt"
+        self.assertTrue(f1.is_file() and not f1.is_symlink())
+        self.assertTrue(f2.is_file() and not f2.is_symlink())
+        self.assertEqual(f1.read_text(), "hello 1")
+        self.assertEqual(f2.read_text(), "hello 2")
+        self.assertEqual((moved / "extra.txt").read_text(), "regular file")
+
+    def test_skip_directory_without_symlinks(self) -> None:
+        work = self.root / "plain"
+        work.mkdir()
+        (work / "file.txt").write_text("data")
+
+        rc = back2src.main(["-v", str(work)])
+        self.assertEqual(rc, 0)
+        self.assertTrue(work.is_dir())
+        self.assertEqual((work / "file.txt").read_text(), "data")
+
+    def test_skip_multiple_source_directories(self) -> None:
+        src1 = self.root / "src1"
+        src2 = self.root / "src2"
+        src1.mkdir()
+        src2.mkdir()
+        (src1 / "a.txt").write_text("a")
+        (src2 / "b.txt").write_text("b")
+
+        work = self.root / "mixed"
+        work.mkdir()
+        (work / "link_a").symlink_to(src1 / "a.txt")
+        (work / "link_b").symlink_to(src2 / "b.txt")
+
+        rc = back2src.main(["-v", str(work)])
+        self.assertEqual(rc, 0)
+        self.assertTrue(work.is_dir())
+        self.assertTrue((work / "link_a").is_symlink())
+        self.assertTrue((work / "link_b").is_symlink())
+        self.assertTrue((src1 / "a.txt").is_file())
+        self.assertTrue((src2 / "b.txt").is_file())
+
+    def test_dry_run_makes_no_changes(self) -> None:
+        src = self.root / "src"
+        src.mkdir()
+        (src / "orig.txt").write_text("orig")
+
+        work = self.root / "target"
+        work.mkdir()
+        (work / "alias.txt").symlink_to(src / "orig.txt")
+
+        rc = back2src.main(["--dry-run", str(work)])
+        self.assertEqual(rc, 0)
+        self.assertTrue(work.is_dir())
+        self.assertTrue((work / "alias.txt").is_symlink())
+        self.assertTrue((src / "orig.txt").is_file())
+        self.assertFalse((src / "target").exists())
+
+    def test_already_inside_source_directory(self) -> None:
+        src = self.root / "src"
+        src.mkdir()
+        (src / "orig.txt").write_text("content")
+
+        sub = src / "sub"
+        sub.mkdir()
+        (sub / "nice.txt").symlink_to(src / "orig.txt")
+
+        rc = back2src.main([str(sub)])
+        self.assertEqual(rc, 0)
+        self.assertTrue(sub.is_dir())
+        self.assertFalse((src / "orig.txt").exists())
+        self.assertTrue((sub / "nice.txt").is_file() and not (sub / "nice.txt").is_symlink())
+        self.assertEqual((sub / "nice.txt").read_text(), "content")
+
+    def test_broken_symlink_error_and_ignore_broken(self) -> None:
+        src = self.root / "src"
+        src.mkdir()
+        (src / "good.txt").write_text("ok")
+
+        work = self.root / "with_broken"
+        work.mkdir()
+        (work / "good_link").symlink_to(src / "good.txt")
+        (work / "dead_link").symlink_to(src / "missing.txt")
+
+        rc = back2src.main([str(work)])
+        self.assertEqual(rc, 1)
+        self.assertTrue(work.is_dir())
+        self.assertTrue((src / "good.txt").is_file())
+
+        rc = back2src.main(["--ignore-broken", str(work)])
+        self.assertEqual(rc, 0)
+        moved = src / "with_broken"
+        self.assertTrue(moved.is_dir())
+        self.assertEqual((moved / "good_link").read_text(), "ok")
+        self.assertTrue((moved / "dead_link").is_symlink())
+
+    def test_duplicate_target_symlinks_rejected(self) -> None:
+        src = self.root / "src"
+        src.mkdir()
+        (src / "orig.txt").write_text("same")
+
+        work = self.root / "dup"
+        work.mkdir()
+        (work / "a.txt").symlink_to(src / "orig.txt")
+        (work / "b.txt").symlink_to(src / "orig.txt")
+
+        rc = back2src.main([str(work)])
+        self.assertEqual(rc, 1)
+        self.assertTrue(work.is_dir())
+        self.assertTrue((src / "orig.txt").is_file())
+
+    def test_destination_collision_rejected(self) -> None:
+        src = self.root / "src"
+        src.mkdir()
+        (src / "orig.txt").write_text("x")
+        (src / "bundle").mkdir()
+
+        work = self.root / "work" / "bundle"
+        work.mkdir(parents=True)
+        (work / "alias.txt").symlink_to(src / "orig.txt")
+
+        rc = back2src.main([str(work)])
+        self.assertEqual(rc, 1)
+        self.assertTrue(work.is_dir())
+        self.assertTrue((src / "orig.txt").is_file())
+
+    def test_recursive_option(self) -> None:
+        src = self.root / "src"
+        src.mkdir()
+        (src / "orig.txt").write_text("nested")
+
+        work = self.root / "rec_dir"
+        (work / "nested").mkdir(parents=True)
+        (work / "nested" / "alias.txt").symlink_to(src / "orig.txt")
+
+        rc = back2src.main([str(work)])
+        self.assertEqual(rc, 0)
+        self.assertTrue(work.is_dir())
+
+        rc = back2src.main(["-r", str(work)])
+        self.assertEqual(rc, 0)
+        moved = src / "rec_dir"
+        self.assertTrue(moved.is_dir())
+        f = moved / "nested" / "alias.txt"
+        self.assertTrue(f.is_file() and not f.is_symlink())
+        self.assertEqual(f.read_text(), "nested")
+
+    def test_batch_multiple_dirs(self) -> None:
+        src = self.root / "src"
+        src.mkdir()
+        (src / "f1").write_text("1")
+        (src / "f2").write_text("2")
+
+        d1 = self.root / "d1"
+        d2 = self.root / "d2"
+        d3 = self.root / "d3"
+        d1.mkdir()
+        d2.mkdir()
+        d3.mkdir()
+        (d1 / "a").symlink_to(src / "f1")
+        (d3 / "b").symlink_to(src / "f2")
+
+        rc = back2src.main([str(d1), str(d2), str(d3)])
+        self.assertEqual(rc, 0)
+        self.assertFalse(d1.exists())
+        self.assertTrue(d2.exists())
+        self.assertFalse(d3.exists())
+        self.assertEqual((src / "d1" / "a").read_text(), "1")
+        self.assertEqual((src / "d3" / "b").read_text(), "2")
+
+    def test_symlink_to_directory_target(self) -> None:
+        src = self.root / "src"
+        orig_sub = src / "orig_folder"
+        orig_sub.mkdir(parents=True)
+        (orig_sub / "inside.txt").write_text("inside")
+
+        work = self.root / "pack"
+        work.mkdir()
+        (work / "renamed_folder").symlink_to(orig_sub)
+
+        rc = back2src.main([str(work)])
+        self.assertEqual(rc, 0)
+        moved_sub = src / "pack" / "renamed_folder"
+        self.assertTrue(moved_sub.is_dir() and not moved_sub.is_symlink())
+        self.assertEqual((moved_sub / "inside.txt").read_text(), "inside")
+        self.assertFalse(orig_sub.exists())
 
 
 if __name__ == "__main__":
